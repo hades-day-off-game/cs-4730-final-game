@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bl4xvi83x4r2e"]
+
+[ext_resource type="Script" uid="uid://dnqgwb4my0kdd" path="res://src/draggable_item.gd" id="1_rwqht"]
+[ext_resource type="Texture2D" uid="uid://dqn1yyj0pkejh" path="res://assets/small_coin_sprite.png" id="2_small"]
+[ext_resource type="Texture2D" uid="uid://dihf3v6qhtkwc" path="res://assets/large_good_coin_1_sprite.png" id="3_large"]
+
+[node name="Coin" type="Control" unique_id=83779499 node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 72.0
+offset_bottom = 72.0
+script = ExtResource("1_rwqht")
+title = "Coin"
+visitor_texture = NodePath("VisitorTexture")
+desk_texture = NodePath("DeskTexture")
+desk_shadow_texture = NodePath("DeskTexture/DeskShadowTexture")
+metadata/_custom_type_script = "uid://dnqgwb4my0kdd"
+
+[node name="VisitorTexture" type="TextureRect" parent="." unique_id=1938211407]
+layout_mode = 0
+offset_right = 36.0
+offset_bottom = 36.0
+texture = ExtResource("2_small")
+expand_mode = 1
+
+[node name="DeskTexture" type="TextureRect" parent="." unique_id=702445196]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("3_large")
+expand_mode = 1
+
+[node name="DeskShadowTexture" type="TextureRect" parent="DeskTexture" unique_id=520718334]
+modulate = Color(0, 0, 0, 0.35)
+show_behind_parent = true
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("3_large")
+expand_mode = 1

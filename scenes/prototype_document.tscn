@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://du3x7bws6idik"]
+
+[ext_resource type="Script" uid="uid://dnqgwb4my0kdd" path="res://src/draggable_item.gd" id="1_rwqht"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_tkhjw"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_86yfv"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_uixtb"]
+
+[node name="PrototypeDocument" type="Control" unique_id=1272530368 node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rwqht")
+visitor_texture = NodePath("VisitorSprite")
+desk_texture = NodePath("DeskSprite")
+desk_shadow_texture = NodePath("DeskSprite/Shadow")
+
+[node name="VisitorSprite" type="TextureRect" parent="." unique_id=310752754]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 80.0
+texture = SubResource("PlaceholderTexture2D_tkhjw")
+
+[node name="DeskSprite" type="TextureRect" parent="." unique_id=160398027]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 200.0
+texture = SubResource("PlaceholderTexture2D_86yfv")
+
+[node name="Shadow" type="TextureRect" parent="DeskSprite" unique_id=182770435]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 156.0
+offset_bottom = 206.0
+texture = SubResource("PlaceholderTexture2D_uixtb")
+
+[node name="Label" type="Label" parent="DeskSprite" unique_id=481018601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Document"
