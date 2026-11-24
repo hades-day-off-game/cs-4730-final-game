@@ -9,14 +9,14 @@ enum Zone { VISITOR, DESK }
 
 
 func _ready() -> void:
-	var i: int = 0
+	var x: float = 20.0
 	for item in intake_items.get_children():
 		if item is DraggableItem:
 			item.office = self
 			item.set_zone(Zone.VISITOR)
-			item.global_position = visitor_zone.global_position + Vector2(20, 20 + i * 100)
+			item.global_position = visitor_zone.global_position + Vector2(x, 20)
 			item.returned_to_visitor.connect(_on_item_returned)
-			i += 1
+			x += item.size.x + 10.0
 
 
 func zone_at(point: Vector2) -> Zone:

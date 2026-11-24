@@ -3,7 +3,7 @@ extends Control
 
 signal returned_to_visitor(item: DraggableItem)
 
-const ZONE_CLIP_SHADER: Shader = preload("res://src/zone_clip.gdshader")
+const ZONE_CLIP_SHADER: Shader = preload("res://assets/zone_clip.gdshader")
 const DESK_LIFT_OFFSET: Vector2 = Vector2(-2, -2)
 const DESK_DROP_DURATION: float = 0.09
 
