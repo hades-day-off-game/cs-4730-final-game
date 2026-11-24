@@ -3,20 +3,39 @@ extends Control
 
 enum Zone { VISITOR, DESK }
 
+const ITEM_LAYOUT_START: Vector2 = Vector2(20, 20)
+const ITEM_LAYOUT_GAP: float = 10.0
+
+@export var day_data: DayData
+
+var day: Day
+var current_items: Array[DraggableItem] = []
+
 @onready var visitor_zone: ReferenceRect = $VisitorZone
 @onready var desk_zone: ReferenceRect = $DeskZone
 @onready var intake_items: Control = $IntakeItems
+@onready var entrant_label: Label = $EntrantLabel
 
 
 func _ready() -> void:
-	var x: float = 20.0
-	for item in intake_items.get_children():
-		if item is DraggableItem:
-			item.office = self
-			item.set_zone(Zone.VISITOR)
-			item.global_position = visitor_zone.global_position + Vector2(x, 20)
-			item.returned_to_visitor.connect(_on_item_returned)
-			x += item.size.x + 10.0
+	assert(day_data, "Office is missing a day_data")
+	day = Day.new(day_data)
+	day.entrant_arrived.connect(_on_entrant_arrived)
+	day.entrant_resolved.connect(_on_entrant_resolved)
+	day.day_ended.connect(_on_day_ended)
+	day.start()
+
+
+# TEST: debug verdict keys until the real accept/deny UI exists.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	match key.keycode:
+		KEY_A:
+			try_resolve(Day.Verdict.ACCEPT)
+		KEY_D:
+			try_resolve(Day.Verdict.DENY)
 
 
 func zone_at(point: Vector2) -> Zone:
@@ -31,5 +50,63 @@ func get_zone_rect(zone: Zone) -> Rect2:
 	return desk_zone.get_global_rect()
 
 
+func all_items_returned() -> bool:
+	return current_items.all(func(item: DraggableItem) -> bool: return item.is_returned())
+
+
+func try_resolve(verdict: Day.Verdict) -> bool:
+	if day.current_entrant() == null:
+		return false
+	if not all_items_returned():
+		print("Can't resolve: hand all items back to the visitor first")
+		return false
+	_clear_items()
+	day.resolve(verdict)
+	return true
+
+
+func _on_entrant_arrived(entrant: EntrantData) -> void:
+	entrant_label.text = entrant.display_name
+	for item_data in entrant.items:
+		_spawn_item(item_data)
+	_layout_items()
+
+
+func _on_entrant_resolved(entrant: EntrantData, verdict: Day.Verdict) -> void:
+	print("%s: %s" % [entrant.display_name, Day.Verdict.keys()[verdict]])
+
+
+func _on_day_ended() -> void:
+	entrant_label.text = ""
+	print("Day %d over" % day_data.day_number)
+	for i in day.verdicts.size():
+		print("  %s: %s" % [day_data.entrants[i].display_name, Day.Verdict.keys()[day.verdicts[i]]])
+
+
 func _on_item_returned(item: DraggableItem) -> void:
 	print("%s was returned" % item.title)
+
+
+func _spawn_item(item_data: IntakeItemData) -> void:
+	assert(item_data.scene, "IntakeItemData is missing a scene")
+	var item := item_data.scene.instantiate() as DraggableItem
+	assert(item, "%s is not a DraggableItem scene" % item_data.scene.resource_path)
+	intake_items.add_child(item)
+	item.office = self
+	item.apply_data(item_data)
+	item.set_zone(Zone.VISITOR)
+	item.returned_to_visitor.connect(_on_item_returned)
+	current_items.append(item)
+
+
+func _layout_items() -> void:
+	var offset: Vector2 = ITEM_LAYOUT_START
+	for item in current_items:
+		item.global_position = visitor_zone.global_position + offset
+		offset.x += item.size.x + ITEM_LAYOUT_GAP
+
+
+func _clear_items() -> void:
+	for item in current_items:
+		item.queue_free()
+	current_items.clear()

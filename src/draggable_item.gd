@@ -13,6 +13,7 @@ const DESK_DROP_DURATION: float = 0.09
 @export var desk_shadow_texture: TextureRect
 
 var office: Office
+var data: IntakeItemData
 var zone: Office.Zone = Office.Zone.VISITOR
 var is_dragging: bool = false
 var grab_uv: Vector2 = Vector2.ZERO
@@ -55,6 +56,17 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and is_dragging:
 		_drag_to(get_global_mouse_position())
 		accept_event()
+
+
+func apply_data(item_data: IntakeItemData) -> void:
+	data = item_data
+	if not item_data.title.is_empty():
+		title = item_data.title
+	_apply_data()
+
+
+func is_returned() -> bool:
+	return zone == Office.Zone.VISITOR and not is_dragging
 
 
 func set_zone(new_zone: Office.Zone) -> void:
@@ -156,6 +168,10 @@ func _update_textures() -> void:
 
 func _get_texture_for(office_zone: Office.Zone) -> TextureRect:
 	return desk_texture if office_zone == Office.Zone.DESK else visitor_texture
+
+
+func _apply_data() -> void:
+	pass
 
 
 func _assertions() -> void:

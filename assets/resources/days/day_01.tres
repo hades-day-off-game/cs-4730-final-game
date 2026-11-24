@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://b8kquptogotqw"]
+
+[ext_resource type="Script" uid="uid://dsqxj3ffmjewd" path="res://src/data/entrant_data.gd" id="1_fc2lo"]
+[ext_resource type="Script" uid="uid://6wau6mc7juqj" path="res://src/data/intake_item_data.gd" id="2_0tp0l"]
+[ext_resource type="PackedScene" uid="uid://bl4xvi83x4r2e" path="res://scenes/coin.tscn" id="3_t7oa3"]
+[ext_resource type="PackedScene" uid="uid://du3x7bws6idik" path="res://scenes/prototype_document.tscn" id="4_3mfq7"]
+[ext_resource type="Script" uid="uid://dlbkavksjga8v" path="res://src/data/document_data.gd" id="5_477f1"]
+[ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="6_2oplw"]
+
+[sub_resource type="Resource" id="Resource_ada_coin"]
+script = ExtResource("2_0tp0l")
+scene = ExtResource("3_t7oa3")
+
+[sub_resource type="Resource" id="Resource_ada_doc"]
+script = ExtResource("5_477f1")
+holder_name = "Elina Liu"
+scene = ExtResource("4_3mfq7")
+title = "Document"
+
+[sub_resource type="Resource" id="Resource_ada"]
+script = ExtResource("1_fc2lo")
+display_name = "Elina Liu"
+items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_ada_coin"), SubResource("Resource_ada_doc")])
+
+[sub_resource type="Resource" id="Resource_tomas_doc"]
+script = ExtResource("5_477f1")
+holder_name = "Nikki Rao"
+scene = ExtResource("4_3mfq7")
+title = "Document"
+
+[sub_resource type="Resource" id="Resource_tomas"]
+script = ExtResource("1_fc2lo")
+display_name = "Nikki Rao"
+items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_tomas_doc")])
+
+[sub_resource type="Resource" id="Resource_henrik_coin_1"]
+script = ExtResource("2_0tp0l")
+scene = ExtResource("3_t7oa3")
+
+[sub_resource type="Resource" id="Resource_henrik_coin_2"]
+script = ExtResource("2_0tp0l")
+scene = ExtResource("3_t7oa3")
+
+[sub_resource type="Resource" id="Resource_henrik"]
+script = ExtResource("1_fc2lo")
+display_name = "Michael Sy"
+items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_henrik_coin_1"), SubResource("Resource_henrik_coin_2")])
+
+[resource]
+script = ExtResource("6_2oplw")
+entrants = Array[ExtResource("1_fc2lo")]([SubResource("Resource_ada"), SubResource("Resource_tomas"), SubResource("Resource_henrik")])

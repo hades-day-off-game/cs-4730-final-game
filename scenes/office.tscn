@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://cujijtt34wul7"]
 
-[ext_resource type="PackedScene" uid="uid://bl4xvi83x4r2e" path="res://scenes/coin.tscn" id="1_3e7dm"]
 [ext_resource type="Script" uid="uid://b76m2yahrku1p" path="res://src/office.gd" id="1_n0wcf"]
 [ext_resource type="Texture2D" uid="uid://ng44io7bp13y" path="res://assets/prototypes/basic screen.png" id="2_7jj4f"]
-[ext_resource type="PackedScene" uid="uid://du3x7bws6idik" path="res://scenes/prototype_document.tscn" id="3_jwaux"]
+[ext_resource type="Resource" uid="uid://b8kquptogotqw" path="res://assets/resources/days/day_01.tres" id="2_jwaux"]
 
 [node name="Office" type="Control" unique_id=458668919]
 layout_mode = 3
@@ -13,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_n0wcf")
+day_data = ExtResource("2_jwaux")
 
 [node name="VisitorZone" type="ReferenceRect" parent="." unique_id=1152729346]
 layout_mode = 0
@@ -37,6 +37,14 @@ offset_right = 320.0
 offset_bottom = 180.0
 texture = ExtResource("2_7jj4f")
 
+[node name="EntrantLabel" type="Label" parent="." unique_id=1583920471]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 160.0
+offset_bottom = 14.0
+theme_override_font_sizes/font_size = 8
+
 [node name="IntakeItems" type="Control" parent="." unique_id=1740907334]
 layout_mode = 1
 anchors_preset = 15
@@ -45,9 +53,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Coin" parent="IntakeItems" unique_id=83779499 instance=ExtResource("1_3e7dm")]
-layout_mode = 0
-
-[node name="PrototypeDocument" parent="IntakeItems" unique_id=1272530368 instance=ExtResource("3_jwaux")]
-layout_mode = 0
