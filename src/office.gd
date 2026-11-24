@@ -3,8 +3,8 @@ extends Control
 
 enum Zone { VISITOR, DESK }
 
-@onready var visitor_zone: ColorRect = $VisitorZone
-@onready var desk_zone: ColorRect = $DeskZone
+@onready var visitor_zone: ReferenceRect = $VisitorZone
+@onready var desk_zone: ReferenceRect = $DeskZone
 @onready var intake_items: Control = $IntakeItems
 
 
