@@ -20,6 +20,7 @@ title = "Document"
 [sub_resource type="Resource" id="Resource_ada"]
 script = ExtResource("1_fc2lo")
 display_name = "Elina Liu"
+expected_verdict = 0
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_ada_coin"), SubResource("Resource_ada_doc")])
 
 [sub_resource type="Resource" id="Resource_tomas_doc"]
@@ -31,6 +32,7 @@ title = "Document"
 [sub_resource type="Resource" id="Resource_tomas"]
 script = ExtResource("1_fc2lo")
 display_name = "Nikki Rao"
+expected_verdict = 0
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_tomas_doc")])
 
 [sub_resource type="Resource" id="Resource_henrik_coin_1"]

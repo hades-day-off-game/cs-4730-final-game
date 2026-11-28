@@ -1,5 +1,6 @@
 class_name EntrantData
 extends Resource
 
-@export var display_name: String = ""
+@export var display_name: String = "[Unnamed]"
+@export var expected_verdict: Day.Verdict = Day.Verdict.DENY
 @export var items: Array[IntakeItemData] = []

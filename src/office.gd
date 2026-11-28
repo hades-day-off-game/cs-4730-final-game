@@ -72,8 +72,9 @@ func _on_entrant_arrived(entrant: EntrantData) -> void:
 	_layout_items()
 
 
-func _on_entrant_resolved(entrant: EntrantData, verdict: Day.Verdict) -> void:
-	print("%s: %s" % [entrant.display_name, Day.Verdict.keys()[verdict]])
+func _on_entrant_resolved(entrant: EntrantData, verdict: Day.Verdict, correct: bool) -> void:
+	print("%s: %s (%s)" % [entrant.display_name, Day.Verdict.keys()[verdict],
+			"correct" if correct else "WRONG"])
 
 
 func _on_day_ended() -> void:
@@ -81,6 +82,7 @@ func _on_day_ended() -> void:
 	print("Day %d over" % day_data.day_number)
 	for i in day.verdicts.size():
 		print("  %s: %s" % [day_data.entrants[i].display_name, Day.Verdict.keys()[day.verdicts[i]]])
+	print("  mistakes: %d/%d" % [day.mistake_count(), day.verdicts.size()])
 
 
 func _on_item_returned(item: DraggableItem) -> void:

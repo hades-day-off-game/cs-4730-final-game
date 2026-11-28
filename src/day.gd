@@ -4,7 +4,7 @@ extends RefCounted
 enum Verdict { ACCEPT, DENY }
 
 signal entrant_arrived(entrant: EntrantData)
-signal entrant_resolved(entrant: EntrantData, verdict: Verdict)
+signal entrant_resolved(entrant: EntrantData, verdict: Verdict, correct: bool)
 signal day_ended
 
 var data: DayData
@@ -32,8 +32,16 @@ func resolve(verdict: Verdict) -> void:
 	var entrant: EntrantData = current_entrant()
 	assert(entrant, "Day.resolve called with no current entrant")
 	verdicts.append(verdict)
-	entrant_resolved.emit(entrant, verdict)
+	entrant_resolved.emit(entrant, verdict, verdict == entrant.expected_verdict)
 	_advance()
+
+
+func mistake_count() -> int:
+	var mistakes: int = 0
+	for i in verdicts.size():
+		if verdicts[i] != data.entrants[i].expected_verdict:
+			mistakes += 1
+	return mistakes
 
 
 func _advance() -> void:
