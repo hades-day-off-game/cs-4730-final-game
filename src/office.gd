@@ -10,11 +10,13 @@ const ITEM_LAYOUT_GAP: float = 10.0
 
 var day: Day
 var current_items: Array[DraggableItem] = []
+var awaiting_verdict: bool = false
 
 @onready var visitor_zone: ReferenceRect = $VisitorZone
 @onready var desk_zone: ReferenceRect = $DeskZone
 @onready var intake_items: Control = $IntakeItems
 @onready var entrant_label: Label = $EntrantLabel
+@onready var entrant_line: EntrantLine = $EntrantLine
 
 
 func _ready() -> void:
@@ -23,6 +25,7 @@ func _ready() -> void:
 	day.entrant_arrived.connect(_on_entrant_arrived)
 	day.entrant_resolved.connect(_on_entrant_resolved)
 	day.day_ended.connect(_on_day_ended)
+	entrant_line.setup(day_data.entrants)
 	day.start()
 
 
@@ -55,21 +58,26 @@ func all_items_returned() -> bool:
 
 
 func try_resolve(verdict: Day.Verdict) -> bool:
-	if day.current_entrant() == null:
+	if not awaiting_verdict or day.current_entrant() == null:
 		return false
 	if not all_items_returned():
 		print("Can't resolve: hand all items back to the visitor first")
 		return false
+	awaiting_verdict = false
 	_clear_items()
+	entrant_label.text = ""
+	entrant_line.send_off_current()
 	day.resolve(verdict)
 	return true
 
 
 func _on_entrant_arrived(entrant: EntrantData) -> void:
+	await entrant_line.walk_up_next()
 	entrant_label.text = entrant.display_name
 	for item_data in entrant.items:
 		_spawn_item(item_data)
 	_layout_items()
+	awaiting_verdict = true
 
 
 func _on_entrant_resolved(entrant: EntrantData, verdict: Day.Verdict, correct: bool) -> void:
