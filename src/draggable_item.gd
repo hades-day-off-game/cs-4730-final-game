@@ -87,6 +87,19 @@ func can_be_handed_over() -> bool:
 	return true
 
 
+func return_to_drawer(home: Vector2) -> void:
+	if snap_tween:
+		snap_tween.kill()
+	_stop_falling()
+	is_dragging = false
+	z_index = 0
+	set_zone(Office.Zone.DRAWER)
+	if get_parent() != office.drawer.items:
+		reparent(office.drawer.items)
+	position = home
+	_update_textures()
+
+
 func set_zone(new_zone: Office.Zone) -> void:
 	zone = new_zone
 	var new_texture: TextureRect = _get_texture_for(new_zone)
@@ -166,6 +179,8 @@ func _end_drag() -> void:
 	var area: Rect2 = office.get_hands_rect() if zone == Office.Zone.VISITOR \
 			else office.get_zone_rect(zone)
 	var target: Vector2 = global_position.clamp(area.position, area.end - size)
+	# Items taller than the area hang off the bottom instead of poking above it.
+	target.y = maxf(target.y, area.position.y)
 	snap_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	snap_tween.tween_property(self, "global_position", target, 0.12)
 	
@@ -215,8 +230,8 @@ func _fall_step(delta: float) -> void:
 	var desk_rect: Rect2 = office.get_zone_rect(Office.Zone.DESK)
 	velocity = maxf(velocity - DESK_LANDING_DECEL * delta, 0.0)
 	global_position.y += velocity * delta
-	if global_position.y + size.y >= desk_rect.end.y:
-		global_position.y = desk_rect.end.y - size.y
+	if global_position.y + size.y >= desk_rect.end.y or global_position.y < desk_rect.position.y:
+		global_position.y = maxf(desk_rect.end.y - size.y, desk_rect.position.y)
 		velocity = 0.0
 	_set_desk_lift(velocity / landing_speed if landing_speed > 0.0 else 0.0)
 	if velocity <= 0.0:

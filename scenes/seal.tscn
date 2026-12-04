@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/items/seal_item.gd" id="1_seal"]
+[ext_resource type="Texture2D" path="res://assets/desk_tools/seal_stamp/notstamped.png" id="2_tex"]
+
+[node name="Seal" type="Control" node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 19.0
+offset_bottom = 18.0
+script = ExtResource("1_seal")
+title = "Seal"
+visitor_texture = NodePath("VisitorTexture")
+desk_texture = NodePath("DeskTexture")
+desk_shadow_texture = NodePath("DeskTexture/DeskShadowTexture")
+
+[node name="VisitorTexture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 19.0
+offset_bottom = 18.0
+texture = ExtResource("2_tex")
+expand_mode = 1
+
+[node name="DeskTexture" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 37.0
+offset_bottom = 35.0
+texture = ExtResource("2_tex")
+
+[node name="DeskShadowTexture" type="TextureRect" parent="DeskTexture"]
+modulate = Color(0, 0, 0, 0.35)
+show_behind_parent = true
+layout_mode = 0
+offset_right = 37.0
+offset_bottom = 35.0
+texture = ExtResource("2_tex")

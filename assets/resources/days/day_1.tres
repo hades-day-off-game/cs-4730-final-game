@@ -49,10 +49,16 @@ script = ExtResource("7_coin")
 variant = 5
 scene = ExtResource("3_t7oa3")
 
+[sub_resource type="Resource" id="Resource_henrik_doc"]
+script = ExtResource("5_477f1")
+holder_name = "Michael Sy"
+scene = ExtResource("4_3mfq7")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_henrik"]
 script = ExtResource("1_fc2lo")
 display_name = "Michael Sy"
-items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_henrik_coin_2")])
+items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_henrik_coin_2"), SubResource("Resource_henrik_doc")])
 sprite = ExtResource("9_3vnsn")
 
 [sub_resource type="Resource" id="Resource_2knxt"]
@@ -80,10 +86,16 @@ variant = 2
 scene = ExtResource("3_t7oa3")
 metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 
+[sub_resource type="Resource" id="Resource_nhjo4_doc"]
+script = ExtResource("5_477f1")
+holder_name = "Atomic Blonde"
+scene = ExtResource("4_3mfq7")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_nhjo4"]
 script = ExtResource("1_fc2lo")
 display_name = "Atomic Blonde"
-items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_sdn75")])
+items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_sdn75"), SubResource("Resource_nhjo4_doc")])
 sprite = ExtResource("11_mocwl")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 

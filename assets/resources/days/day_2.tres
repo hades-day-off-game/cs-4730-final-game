@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://cstog55wc0une" path="res://assets/people/demon.png" id="7_w2iqn"]
 [ext_resource type="Texture2D" uid="uid://defx754apfydo" path="res://assets/people/nymph2.png" id="8_pi8nb"]
 [ext_resource type="Texture2D" uid="uid://bv2g1qcsw68hi" path="res://assets/people/nymph1.png" id="9_gr7u4"]
+[ext_resource type="PackedScene" uid="uid://du3x7bws6idik" path="res://scenes/prototype_document.tscn" id="90_doc"]
+[ext_resource type="Script" uid="uid://dlbkavksjga8v" path="res://src/data/document_data.gd" id="91_docdata"]
 
 [sub_resource type="Resource" id="Resource_ox4rc"]
 script = ExtResource("3_tuv7v")
@@ -20,10 +22,16 @@ variant = 3
 scene = ExtResource("3_kouas")
 metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 
+[sub_resource type="Resource" id="Resource_doc1"]
+script = ExtResource("91_docdata")
+holder_name = "Eurytion of Thebes"
+scene = ExtResource("90_doc")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_kouas"]
 script = ExtResource("1_tuv7v")
 display_name = "Eurytion of Thebes"
-items = Array[ExtResource("2_2ein6")]([SubResource("Resource_ox4rc")])
+items = Array[ExtResource("2_2ein6")]([SubResource("Resource_ox4rc"), SubResource("Resource_doc1")])
 sprite = ExtResource("5_ixs46")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
@@ -32,10 +40,16 @@ script = ExtResource("3_tuv7v")
 scene = ExtResource("3_kouas")
 metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 
+[sub_resource type="Resource" id="Resource_doc2"]
+script = ExtResource("91_docdata")
+holder_name = "Menoites of Iolcos"
+scene = ExtResource("90_doc")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_olkgd"]
 script = ExtResource("1_tuv7v")
 display_name = "Menoites of Iolcos"
-items = Array[ExtResource("2_2ein6")]([SubResource("Resource_58b72")])
+items = Array[ExtResource("2_2ein6")]([SubResource("Resource_58b72"), SubResource("Resource_doc2")])
 sprite = ExtResource("6_acpea")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
@@ -45,10 +59,16 @@ variant = 4
 scene = ExtResource("3_kouas")
 metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 
+[sub_resource type="Resource" id="Resource_doc3"]
+script = ExtResource("91_docdata")
+holder_name = "Ismene of Knossos"
+scene = ExtResource("90_doc")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_ifyns"]
 script = ExtResource("1_tuv7v")
 display_name = "Ismene of Knossos"
-items = Array[ExtResource("2_2ein6")]([SubResource("Resource_q3583")])
+items = Array[ExtResource("2_2ein6")]([SubResource("Resource_q3583"), SubResource("Resource_doc3")])
 sprite = ExtResource("7_w2iqn")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
@@ -58,10 +78,16 @@ variant = 5
 scene = ExtResource("3_kouas")
 metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 
+[sub_resource type="Resource" id="Resource_doc4"]
+script = ExtResource("91_docdata")
+holder_name = "Dorkas of Mycenae"
+scene = ExtResource("90_doc")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_1bfs1"]
 script = ExtResource("1_tuv7v")
 display_name = "Dorkas of Mycenae "
-items = Array[ExtResource("2_2ein6")]([SubResource("Resource_qv4au")])
+items = Array[ExtResource("2_2ein6")]([SubResource("Resource_qv4au"), SubResource("Resource_doc4")])
 sprite = ExtResource("8_pi8nb")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
@@ -71,10 +97,16 @@ variant = 1
 scene = ExtResource("3_kouas")
 metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 
+[sub_resource type="Resource" id="Resource_doc5"]
+script = ExtResource("91_docdata")
+holder_name = "Hyperenor of Tiryns"
+scene = ExtResource("90_doc")
+title = "Document"
+
 [sub_resource type="Resource" id="Resource_fyjs1"]
 script = ExtResource("1_tuv7v")
 display_name = "Hyperenor of Tiryns"
-items = Array[ExtResource("2_2ein6")]([SubResource("Resource_hywp1")])
+items = Array[ExtResource("2_2ein6")]([SubResource("Resource_hywp1"), SubResource("Resource_doc5")])
 sprite = ExtResource("9_gr7u4")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 

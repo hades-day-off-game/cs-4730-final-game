@@ -14,6 +14,9 @@ var day: Day
 var current_items: Array[DraggableItem] = []
 var awaiting_verdict: bool = false
 var handbook_home: Vector2
+var seal_home: Vector2
+var stamp_homes: Dictionary[StampItem, Vector2] = {}
+var _current_verdict: Day.Verdict = Day.Verdict.NONE
 
 @onready var visitor_zone: ReferenceRect = $VisitorZone
 @onready var desk_zone: ReferenceRect = $DeskZone
@@ -24,12 +27,21 @@ var handbook_home: Vector2
 @onready var drawer: Drawer = $Drawer
 @onready var weighing_scale: WeighingScale = $Drawer/WeighingScale
 @onready var handbook: HandbookItem = $Drawer/Items/Handbook
+@onready var seal: SealItem = $Drawer/Items/Seal
+@onready var stamps: Array[StampItem] = [$Drawer/Items/AcceptStamp, $Drawer/Items/RejectStamp]
 
 
 func _ready() -> void:
 	handbook.office = self
 	handbook_home = handbook.position
 	handbook.set_zone(Zone.DRAWER)
+	seal.office = self
+	seal_home = seal.position
+	seal.set_zone(Zone.DRAWER)
+	for stamp in stamps:
+		stamp.office = self
+		stamp_homes[stamp] = stamp.position
+		stamp.set_zone(Zone.DRAWER)
 	if autostart:
 		start_day(day_data)
 
@@ -38,9 +50,10 @@ func start_day(data: DayData) -> void:
 	assert(data, "Office.start_day called without a DayData")
 	day_data = data
 	awaiting_verdict = false
+	_current_verdict = Day.Verdict.NONE
 	_clear_items()
 	entrant_label.text = ""
-	handbook.return_to_drawer(handbook_home)
+	_return_tools()
 	if drawer.is_open:
 		drawer.toggle()
 	day = Day.new(day_data)
@@ -50,18 +63,6 @@ func start_day(data: DayData) -> void:
 	handbook.set_rules(day_data.rules)
 	entrant_line.setup(day_data.entrants)
 	day.start()
-
-
-# TEST: debug verdict keys until the real accept/deny UI exists.
-func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo:
-		return
-	match key.keycode:
-		KEY_A:
-			try_resolve(Day.Verdict.ACCEPT)
-		KEY_D:
-			try_resolve(Day.Verdict.DENY)
 
 
 func zone_at(point: Vector2) -> Zone:
@@ -106,6 +107,32 @@ func all_items_returned() -> bool:
 	return current_items.all(func(item: DraggableItem) -> bool: return item.is_returned())
 
 
+## Called when a stamp is dropped on the desk. Stamps a blank seal sitting on a
+## document, or re-stamps a document that already has a seal.
+func try_stamp(stamp: StampItem) -> bool:
+	var point: Vector2 = stamp.get_stamp_point()
+	for item in current_items:
+		var document := item as DocumentItem
+		if document == null or document.zone != Zone.DESK:
+			continue
+		if document.has_seal():
+			if not document.get_seal_rect().has_point(point):
+				continue
+			document.apply_seal(stamp.stamped_texture, Vector2.ZERO, Vector2.ZERO, stamp.verdict)
+		else:
+			if seal.zone != Zone.DESK or seal.is_dragging \
+					or not seal.get_global_rect().has_point(point) \
+					or not document.get_global_rect().has_point(seal.get_global_rect().get_center()):
+				continue
+			document.apply_seal(stamp.stamped_texture, seal.desk_texture.global_position,
+					seal.desk_texture.size, stamp.verdict)
+			seal.return_to_drawer(seal_home)
+		_current_verdict = stamp.verdict
+		stamp.return_to_drawer(stamp_homes[stamp])
+		return true
+	return false
+
+
 func try_resolve(verdict: Day.Verdict) -> bool:
 	if not awaiting_verdict or day.current_entrant() == null:
 		return false
@@ -113,7 +140,9 @@ func try_resolve(verdict: Day.Verdict) -> bool:
 		print("Can't resolve: hand all items back to the visitor first")
 		return false
 	awaiting_verdict = false
+	_current_verdict = Day.Verdict.NONE
 	_clear_items()
+	_return_tools(false)
 	entrant_label.text = ""
 	entrant_line.send_off_current()
 	day.resolve(verdict)
@@ -142,7 +171,7 @@ func _on_day_ended() -> void:
 	for i in day.verdicts.size():
 		print("  %s: %s" % [day_data.entrants[i].display_name, Day.Verdict.keys()[day.verdicts[i]]])
 	print("  mistakes: %d/%d" % [day.mistake_count(), day.verdicts.size()])
-	handbook.return_to_drawer(handbook_home)
+	_return_tools()
 	if drawer.is_open:
 		drawer.toggle()
 	day_finished.emit(day)
@@ -150,6 +179,17 @@ func _on_day_ended() -> void:
 
 func _on_item_returned(item: DraggableItem) -> void:
 	print("%s was returned" % item.title)
+	if _current_verdict != Day.Verdict.NONE and all_items_returned():
+		try_resolve(_current_verdict)
+
+
+## Handbook stays where the player left it between visitors; seal and stamps go home.
+func _return_tools(include_handbook: bool = true) -> void:
+	if include_handbook:
+		handbook.return_to_drawer(handbook_home)
+	seal.return_to_drawer(seal_home)
+	for stamp in stamps:
+		stamp.return_to_drawer(stamp_homes[stamp])
 
 
 func _spawn_item(item_data: IntakeItemData) -> void:

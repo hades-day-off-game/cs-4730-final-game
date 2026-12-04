@@ -1,7 +1,7 @@
 class_name Day
 extends RefCounted
 
-enum Verdict { ACCEPT, DENY }
+enum Verdict { ACCEPT, DENY, NONE }
 
 signal entrant_arrived(entrant: EntrantData)
 signal entrant_resolved(entrant: EntrantData, verdict: Verdict, correct: bool, reasons: Array[String])

@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/items/stamp_item.gd" id="1_stamp"]
+[ext_resource type="Texture2D" path="res://assets/desk_tools/seal_stamp/stamp.png" id="2_tex"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cap"]
+font_color = Color(1, 1, 1, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Stamp" type="Control" node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 13.0
+offset_bottom = 30.0
+script = ExtResource("1_stamp")
+title = "Stamp"
+visitor_texture = NodePath("VisitorTexture")
+desk_texture = NodePath("DeskTexture")
+desk_shadow_texture = NodePath("DeskTexture/DeskShadowTexture")
+
+[node name="VisitorTexture" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 13.0
+offset_bottom = 30.0
+texture = ExtResource("2_tex")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="VisitorTexture"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 26.0
+offset_right = 25.0
+offset_bottom = 40.0
+text = "Accept"
+label_settings = SubResource("LabelSettings_cap")
+horizontal_alignment = 1
+
+[node name="DeskTexture" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 26.0
+offset_bottom = 60.0
+texture = ExtResource("2_tex")
+
+[node name="DeskShadowTexture" type="TextureRect" parent="DeskTexture"]
+modulate = Color(0, 0, 0, 0.35)
+show_behind_parent = true
+layout_mode = 0
+offset_right = 26.0
+offset_bottom = 60.0
+texture = ExtResource("2_tex")
+
+[node name="Caption" type="Label" parent="DeskTexture"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 58.0
+offset_right = 32.0
+offset_bottom = 72.0
+text = "Accept"
+label_settings = SubResource("LabelSettings_cap")
+horizontal_alignment = 1

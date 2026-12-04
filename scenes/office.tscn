@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://ng44io7bp13y" path="res://assets/prototypes/basic screen.png" id="2_7jj4f"]
 [ext_resource type="Resource" uid="uid://c57i2bxtvwl33" path="res://assets/resources/days/day_2.tres" id="2_gdafm"]
 [ext_resource type="Texture2D" uid="uid://bltau8ak6rpwl" path="res://assets/desk.png" id="4_hub07"]
+[ext_resource type="Texture2D" path="res://assets/background.png" id="10_bg"]
+[ext_resource type="PackedScene" path="res://scenes/seal.tscn" id="11_seal"]
+[ext_resource type="PackedScene" path="res://scenes/stamp.tscn" id="12_stamp"]
+[ext_resource type="Texture2D" path="res://assets/desk_tools/seal_stamp/stampedyes.png" id="13_yes"]
+[ext_resource type="Texture2D" path="res://assets/desk_tools/seal_stamp/stampedno.png" id="14_no"]
 [ext_resource type="Script" uid="uid://buhc55kul0pef" path="res://src/entrant_line.gd" id="4_line"]
 [ext_resource type="Texture2D" uid="uid://cxu0aag27yoqy" path="res://icon.svg" id="5_qphb6"]
 [ext_resource type="Texture2D" uid="uid://11elxy8pgbri" path="res://assets/drawer_separated.png" id="7_fmddn"]
@@ -20,6 +25,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_n0wcf")
 day_data = ExtResource("2_gdafm")
+
+[node name="RoomBackground" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("10_bg")
 
 [node name="VisitorZone" type="ReferenceRect" parent="." unique_id=1152729346]
 layout_mode = 0
@@ -122,6 +134,35 @@ offset_left = 91.0
 offset_top = 30.0
 offset_right = 120.0
 offset_bottom = 62.0
+
+[node name="Seal" parent="Drawer/Items" instance=ExtResource("11_seal")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 40.0
+offset_right = 23.0
+offset_bottom = 58.0
+
+[node name="AcceptStamp" parent="Drawer/Items" instance=ExtResource("12_stamp")]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 24.0
+offset_right = 49.0
+offset_bottom = 54.0
+title = "Accept Stamp"
+verdict = 0
+caption = "Accept"
+stamped_texture = ExtResource("13_yes")
+
+[node name="RejectStamp" parent="Drawer/Items" instance=ExtResource("12_stamp")]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 24.0
+offset_right = 79.0
+offset_bottom = 54.0
+title = "Reject Stamp"
+verdict = 1
+caption = "Reject"
+stamped_texture = ExtResource("14_no")
 
 [node name="DrawerZone" type="ReferenceRect" parent="Drawer" unique_id=1829304715]
 layout_mode = 0
