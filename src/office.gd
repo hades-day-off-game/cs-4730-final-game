@@ -88,9 +88,11 @@ func _on_entrant_arrived(entrant: EntrantData) -> void:
 	awaiting_verdict = true
 
 
-func _on_entrant_resolved(entrant: EntrantData, verdict: Day.Verdict, correct: bool) -> void:
-	print("%s: %s (%s)" % [entrant.display_name, Day.Verdict.keys()[verdict],
-			"correct" if correct else "WRONG"])
+func _on_entrant_resolved(entrant: EntrantData, verdict: Day.Verdict, correct: bool,
+		reasons: Array[String]) -> void:
+	var detail: String = ", ".join(reasons) if not reasons.is_empty() else "no violations"
+	print("%s: %s (%s: %s)" % [entrant.display_name, Day.Verdict.keys()[verdict],
+			"correct" if correct else "WRONG", detail])
 
 
 func _on_day_ended() -> void:
@@ -124,7 +126,7 @@ func _layout_items() -> void:
 		row_width += item.size.x
 	var x: float = hands.get_center().x - row_width / 2.0
 	for item in current_items:
-		item.global_position = Vector2(x, hands.get_center().y - item.size.y)
+		item.global_position = Vector2(x, hands.get_center().y - item.size.y / 2.0)
 		x += item.size.x + ITEM_LAYOUT_GAP
 
 

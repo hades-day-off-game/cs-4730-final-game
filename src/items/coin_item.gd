@@ -2,12 +2,12 @@ class_name CoinItem
 extends DraggableItem
 
 const DESK_TEXTURES: Dictionary[CoinData.Variant, Texture2D] = {
-	CoinData.Variant.GOOD_1: preload("res://assets/intake items/coins/large_good_coin_1.png"),
-	CoinData.Variant.GOOD_2: preload("res://assets/intake items/coins/large_good_coin_2.png"),
-	CoinData.Variant.GOOD_3: preload("res://assets/intake items/coins/large_good_coin_3.png"),
-	CoinData.Variant.BAD_1: preload("res://assets/intake items/coins/large_bad_coin_1.png"),
-	CoinData.Variant.BAD_2: preload("res://assets/intake items/coins/large_bad_coin_2.png"),
-	CoinData.Variant.BAD_3: preload("res://assets/intake items/coins/large_bad_coin_3.png"),
+	CoinData.Variant.GOOD_1: preload("res://assets/intake_items/coins/large_good_coin_1.png"),
+	CoinData.Variant.GOOD_2: preload("res://assets/intake_items/coins/large_good_coin_2.png"),
+	CoinData.Variant.GOOD_3: preload("res://assets/intake_items/coins/large_good_coin_3.png"),
+	CoinData.Variant.BAD_1: preload("res://assets/intake_items/coins/large_bad_coin_1.png"),
+	CoinData.Variant.BAD_2: preload("res://assets/intake_items/coins/large_bad_coin_2.png"),
+	CoinData.Variant.BAD_3: preload("res://assets/intake_items/coins/large_bad_coin_3.png"),
 }
 
 

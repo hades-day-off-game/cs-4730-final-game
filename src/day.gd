@@ -4,7 +4,7 @@ extends RefCounted
 enum Verdict { ACCEPT, DENY }
 
 signal entrant_arrived(entrant: EntrantData)
-signal entrant_resolved(entrant: EntrantData, verdict: Verdict, correct: bool)
+signal entrant_resolved(entrant: EntrantData, verdict: Verdict, correct: bool, reasons: Array[String])
 signal day_ended
 
 var data: DayData
@@ -32,14 +32,33 @@ func resolve(verdict: Verdict) -> void:
 	var entrant: EntrantData = current_entrant()
 	assert(entrant, "Day.resolve called with no current entrant")
 	verdicts.append(verdict)
-	entrant_resolved.emit(entrant, verdict, verdict == entrant.expected_verdict)
+	var reasons: Array[String] = evaluate(entrant)
+	entrant_resolved.emit(entrant, verdict, verdict == expected_verdict(entrant), reasons)
 	_advance()
+
+
+func evaluate(entrant: EntrantData) -> Array[String]:
+	var reasons: Array[String] = []
+	for rule in data.rules:
+		var reason: String = rule.check(entrant)
+		if not reason.is_empty():
+			reasons.append(reason)
+	return reasons
+
+
+func expected_verdict(entrant: EntrantData) -> Verdict:
+	match entrant.verdict_override:
+		EntrantData.Override.FORCE_ACCEPT:
+			return Verdict.ACCEPT
+		EntrantData.Override.FORCE_DENY:
+			return Verdict.DENY
+	return Verdict.ACCEPT if evaluate(entrant).is_empty() else Verdict.DENY
 
 
 func mistake_count() -> int:
 	var mistakes: int = 0
 	for i in verdicts.size():
-		if verdicts[i] != data.entrants[i].expected_verdict:
+		if verdicts[i] != expected_verdict(data.entrants[i]):
 			mistakes += 1
 	return mistakes
 

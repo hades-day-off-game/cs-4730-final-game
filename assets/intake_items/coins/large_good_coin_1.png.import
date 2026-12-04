@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhnx4smrnkdr6"
-path="res://.godot/imported/large_bad_coin_3.png-838bf16780234b57b61a77bb66c708d6.ctex"
+uid="uid://dihf3v6qhtkwc"
+path="res://.godot/imported/large_good_coin_1.png-ae57ca86391cc204a64d39fee03b817c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/intake items/coins/large_bad_coin_3.png"
-dest_files=["res://.godot/imported/large_bad_coin_3.png-838bf16780234b57b61a77bb66c708d6.ctex"]
+source_file="res://assets/intake_items/coins/large_good_coin_1.png"
+dest_files=["res://.godot/imported/large_good_coin_1.png-ae57ca86391cc204a64d39fee03b817c.ctex"]
 
 [params]
 
