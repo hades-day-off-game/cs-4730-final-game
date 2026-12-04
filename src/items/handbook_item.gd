@@ -3,7 +3,7 @@ extends DraggableItem
 
 @export var page_edge_width: float = 12.0
 
-var pages: Array[String] = []
+var pages: Array[Dictionary] = []
 var spread: int = 0
 
 @onready var left_page: Label = $DeskTexture/LeftPage
@@ -15,9 +15,9 @@ func set_rules(rules: Array[IntakeRule]) -> void:
 	var listing: String = "Rules\n"
 	for i in rules.size():
 		listing += "\n%d. %s" % [i + 1, rules[i].title]
-	pages.append(listing)
+	_paginate(listing)
 	for rule in rules:
-		pages.append("%s\n\n%s" % [rule.title, rule.description])
+		_paginate("%s\n\n%s" % [rule.title, rule.description])
 	spread = 0
 	_show_spread()
 
@@ -63,7 +63,35 @@ func _turn(direction: int) -> void:
 		_show_spread()
 
 
+func _paginate(text: String) -> void:
+	left_page.text = text
+	left_page.lines_skipped = 0
+	left_page.max_lines_visible = -1
+	var total: int = left_page.get_line_count()
+	var per_page: int = _lines_per_page()
+	var page_count: int = maxi(ceili(total / float(per_page)), 1)
+	for k in page_count:
+		pages.append({ "text": text, "skip": k * per_page })
+
+
+func _lines_per_page() -> int:
+	var spacing: float = left_page.label_settings.line_spacing if left_page.label_settings \
+			else float(left_page.get_theme_constant("line_spacing"))
+	var line_height: float = left_page.get_line_height()
+	return maxi(floori((left_page.size.y + spacing) / (line_height + spacing)), 1)
+
+
 func _show_spread() -> void:
 	var left: int = spread * 2
-	left_page.text = pages[left] if left < pages.size() else ""
-	right_page.text = pages[left + 1] if left + 1 < pages.size() else ""
+	_show_page(left_page, left)
+	_show_page(right_page, left + 1)
+
+
+func _show_page(label: Label, index: int) -> void:
+	if index >= pages.size():
+		label.text = ""
+		return
+	var page: Dictionary = pages[index]
+	label.text = page.text
+	label.lines_skipped = page.skip
+	label.max_lines_visible = _lines_per_page()
