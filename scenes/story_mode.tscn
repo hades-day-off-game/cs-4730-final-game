@@ -5,16 +5,19 @@
 [ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="2_bj5vn"]
 [ext_resource type="Resource" uid="uid://b8kquptogotqw" path="res://assets/resources/days/day_1.tres" id="3_x13u0"]
 [ext_resource type="Resource" uid="uid://c57i2bxtvwl33" path="res://assets/resources/days/day_2.tres" id="4_27ep6"]
+[ext_resource type="Resource" uid="uid://c78wa4roiyfts" path="res://assets/resources/days/day_3.tres" id="5_8fno3"]
 [ext_resource type="Script" uid="uid://dbal4pmxijlmt" path="res://src/data/cutscene_data.gd" id="5_cdata"]
 [ext_resource type="Resource" uid="uid://bsctnk4rp50co" path="res://assets/resources/cutscenes/cutscene_1.tres" id="6_cut1"]
-[ext_resource type="Script" path="res://src/cutscene.gd" id="7_cutscn"]
+[ext_resource type="Script" uid="uid://ee0a41uj3x7g" path="res://src/cutscene.gd" id="7_cutscn"]
+[ext_resource type="Resource" uid="uid://c5pj6bvw0cxoc" path="res://assets/resources/cutscenes/cutscene_2.tres" id="8_cut2"]
+[ext_resource type="Resource" uid="uid://b4a6rnmaileey" path="res://assets/resources/cutscenes/cutscene_3.tres" id="9_ai1qu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bj5vn"]
 
 [node name="StoryMode" type="Node" unique_id=94218317]
 script = ExtResource("1_gj8dc")
-days = Array[ExtResource("2_bj5vn")]([ExtResource("3_x13u0"), ExtResource("4_27ep6")])
-cutscenes = Array[ExtResource("5_cdata")]([ExtResource("6_cut1")])
+days = Array[ExtResource("2_bj5vn")]([ExtResource("3_x13u0"), ExtResource("4_27ep6"), ExtResource("5_8fno3")])
+cutscenes = Array[ExtResource("5_cdata")]([ExtResource("6_cut1"), ExtResource("8_cut2"), ExtResource("9_ai1qu")])
 
 [node name="Office" parent="." unique_id=458668919 instance=ExtResource("1_6niow")]
 visible = false
