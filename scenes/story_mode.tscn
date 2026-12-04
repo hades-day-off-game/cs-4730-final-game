@@ -5,15 +5,20 @@
 [ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="2_bj5vn"]
 [ext_resource type="Resource" uid="uid://b8kquptogotqw" path="res://assets/resources/days/day_1.tres" id="3_x13u0"]
 [ext_resource type="Resource" uid="uid://c57i2bxtvwl33" path="res://assets/resources/days/day_2.tres" id="4_27ep6"]
+[ext_resource type="Script" uid="uid://dbal4pmxijlmt" path="res://src/data/cutscene_data.gd" id="5_cdata"]
+[ext_resource type="Resource" uid="uid://bsctnk4rp50co" path="res://assets/resources/cutscenes/cutscene_1.tres" id="6_cut1"]
+[ext_resource type="Script" path="res://src/cutscene.gd" id="7_cutscn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bj5vn"]
 
 [node name="StoryMode" type="Node" unique_id=94218317]
 script = ExtResource("1_gj8dc")
 days = Array[ExtResource("2_bj5vn")]([ExtResource("3_x13u0"), ExtResource("4_27ep6")])
+cutscenes = Array[ExtResource("5_cdata")]([ExtResource("6_cut1")])
 
 [node name="Office" parent="." unique_id=458668919 instance=ExtResource("1_6niow")]
 visible = false
+autostart = false
 
 [node name="Cutscene" type="Control" parent="." unique_id=988602254]
 layout_mode = 3
@@ -22,6 +27,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("7_cutscn")
+
+[node name="Background" type="ColorRect" parent="Cutscene" unique_id=1630495517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="Cutscene" unique_id=197179720]
 layout_mode = 1
