@@ -13,6 +13,7 @@ signal day_finished(day: Day)
 var day: Day
 var current_items: Array[DraggableItem] = []
 var awaiting_verdict: bool = false
+var handbook_home: Vector2
 
 @onready var visitor_zone: ReferenceRect = $VisitorZone
 @onready var desk_zone: ReferenceRect = $DeskZone
@@ -27,6 +28,7 @@ var awaiting_verdict: bool = false
 
 func _ready() -> void:
 	handbook.office = self
+	handbook_home = handbook.position
 	handbook.set_zone(Zone.DRAWER)
 	if autostart:
 		start_day(day_data)
@@ -38,6 +40,7 @@ func start_day(data: DayData) -> void:
 	awaiting_verdict = false
 	_clear_items()
 	entrant_label.text = ""
+	handbook.return_to_drawer(handbook_home)
 	if drawer.is_open:
 		drawer.toggle()
 	day = Day.new(day_data)
@@ -139,6 +142,9 @@ func _on_day_ended() -> void:
 	for i in day.verdicts.size():
 		print("  %s: %s" % [day_data.entrants[i].display_name, Day.Verdict.keys()[day.verdicts[i]]])
 	print("  mistakes: %d/%d" % [day.mistake_count(), day.verdicts.size()])
+	handbook.return_to_drawer(handbook_home)
+	if drawer.is_open:
+		drawer.toggle()
 	day_finished.emit(day)
 
 

@@ -26,6 +26,19 @@ func can_be_handed_over() -> bool:
 	return false
 
 
+func return_to_drawer(home: Vector2) -> void:
+	if snap_tween:
+		snap_tween.kill()
+	_stop_falling()
+	is_dragging = false
+	z_index = 0
+	set_zone(Office.Zone.DRAWER)
+	if get_parent() != office.drawer.items:
+		reparent(office.drawer.items)
+	position = home
+	_update_textures()
+
+
 func _gui_input(event: InputEvent) -> void:
 	var click := event as InputEventMouseButton
 	if click and click.button_index == MOUSE_BUTTON_LEFT and click.pressed \
