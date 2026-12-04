@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://3vqbfv30peel" path="res://src/data/rules/requires_document_rule.gd" id="8_3mfq7"]
 [ext_resource type="Script" uid="uid://x0y3ubwxm2wb" path="res://src/data/rules/at_least_one_coin_rule.gd" id="9_477f1"]
 [ext_resource type="Resource" path="res://assets/resources/rules/no_invalid_coins_only.tres" id="10_2oplw"]
+[ext_resource type="Texture2D" uid="uid://bv2g1qcsw68hi" path="res://assets/people/nymph1.png" id="11_nymph1"]
+[ext_resource type="Texture2D" uid="uid://bvlt4b083f3hs" path="res://assets/people/cyclops.png" id="12_cyclops"]
 
 [sub_resource type="Resource" id="Resource_ada_coin"]
 script = ExtResource("7_coin")
@@ -27,6 +29,7 @@ title = "Document"
 script = ExtResource("1_fc2lo")
 display_name = "Elina Liu"
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_ada_coin"), SubResource("Resource_ada_doc")])
+sprite = ExtResource("11_nymph1")
 
 [sub_resource type="Resource" id="Resource_tomas_doc"]
 script = ExtResource("5_477f1")
@@ -38,6 +41,7 @@ title = "Document"
 script = ExtResource("1_fc2lo")
 display_name = "Nikki Rao"
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_tomas_doc")])
+sprite = ExtResource("12_cyclops")
 
 [sub_resource type="Resource" id="Resource_henrik_coin_1"]
 script = ExtResource("7_coin")
@@ -52,6 +56,7 @@ scene = ExtResource("3_t7oa3")
 script = ExtResource("1_fc2lo")
 display_name = "Michael Sy"
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_henrik_coin_1"), SubResource("Resource_henrik_coin_2")])
+sprite = ExtResource("12_cyclops")
 
 [sub_resource type="Resource" id="Resource_2knxt"]
 script = ExtResource("5_477f1")
@@ -69,6 +74,7 @@ metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 script = ExtResource("1_fc2lo")
 display_name = "Tom Hiddleston"
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_2knxt"), SubResource("Resource_fmddn")])
+sprite = ExtResource("11_nymph1")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
 [sub_resource type="Resource" id="Resource_3mfq7"]
