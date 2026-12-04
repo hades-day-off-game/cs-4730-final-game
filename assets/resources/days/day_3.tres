@@ -5,10 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://bl4xvi83x4r2e" path="res://scenes/coin.tscn" id="3_t15ui"]
 [ext_resource type="Script" uid="uid://cnerv2s01lx0c" path="res://src/data/coin_data.gd" id="4_8ywup"]
 [ext_resource type="Script" uid="uid://dqy7y2kyttaf1" path="res://src/data/rules/intake_rule.gd" id="5_0mnkp"]
+[ext_resource type="Texture2D" uid="uid://qb6j10aqc4fb" path="res://assets/people/human3.png" id="5_l7lfs"]
 [ext_resource type="Script" uid="uid://x0y3ubwxm2wb" path="res://src/data/rules/at_least_one_coin_rule.gd" id="6_nicei"]
+[ext_resource type="Texture2D" uid="uid://cstog55wc0une" path="res://assets/people/demon.png" id="6_ojaqm"]
 [ext_resource type="Script" uid="uid://ca4bmbyvs0tt0" path="res://src/data/rules/no_invalid_coins_only_rule.gd" id="7_l7lfs"]
+[ext_resource type="Texture2D" uid="uid://bvlt4b083f3hs" path="res://assets/people/cyclops.png" id="7_qbkoh"]
 [ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="8_ojaqm"]
+[ext_resource type="Texture2D" uid="uid://k83ophb5aya3" path="res://assets/people/human2.png" id="8_oxmsg"]
 [ext_resource type="Script" uid="uid://ch7jfxqbebimg" path="res://src/data/rules/medium_weight_coin_rule.gd" id="8_pdg4h"]
+[ext_resource type="Texture2D" uid="uid://bv2g1qcsw68hi" path="res://assets/people/nymph1.png" id="9_a8lvd"]
 
 [sub_resource type="Resource" id="Resource_ox4rc"]
 script = ExtResource("4_8ywup")
@@ -20,6 +25,7 @@ metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 script = ExtResource("1_4pyq0")
 display_name = "Philomenes ofArcadia"
 items = Array[ExtResource("2_pdg4h")]([SubResource("Resource_ox4rc")])
+sprite = ExtResource("5_l7lfs")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
 [sub_resource type="Resource" id="Resource_58b72"]
@@ -32,6 +38,7 @@ metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 script = ExtResource("1_4pyq0")
 display_name = "Damastes of Eleusis"
 items = Array[ExtResource("2_pdg4h")]([SubResource("Resource_58b72")])
+sprite = ExtResource("6_ojaqm")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
 [sub_resource type="Resource" id="Resource_q3583"]
@@ -45,6 +52,7 @@ metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 script = ExtResource("1_4pyq0")
 display_name = "Bob of Knossos"
 items = Array[ExtResource("2_pdg4h")]([SubResource("Resource_q3583")])
+sprite = ExtResource("7_qbkoh")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
 [sub_resource type="Resource" id="Resource_qv4au"]
@@ -57,6 +65,7 @@ metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 script = ExtResource("1_4pyq0")
 display_name = "Sammy of Mycenae "
 items = Array[ExtResource("2_pdg4h")]([SubResource("Resource_qv4au")])
+sprite = ExtResource("8_oxmsg")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
 [sub_resource type="Resource" id="Resource_hywp1"]
@@ -69,6 +78,7 @@ metadata/_custom_type_script = "uid://cnerv2s01lx0c"
 script = ExtResource("1_4pyq0")
 display_name = "Nicole of Tiryns"
 items = Array[ExtResource("2_pdg4h")]([SubResource("Resource_hywp1")])
+sprite = ExtResource("9_a8lvd")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
 [sub_resource type="Resource" id="Resource_fur6h"]
