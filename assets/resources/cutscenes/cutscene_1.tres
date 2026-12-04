@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CutsceneData" format=3 uid="uid://bsctnk4rp50co"]
+
+[ext_resource type="Script" uid="uid://dbal4pmxijlmt" path="res://src/data/cutscene_data.gd" id="1_6fx0d"]
+
+[resource]
+script = ExtResource("1_6fx0d")
+lines = Array[String](["The great battle between Zeus and Typhon created several fissures across the surface, many of which breached the Underworld itself", "These fissures allowed Shades to return to the surface and mortals to delve into the Underworld, upending the cosmic balance of life and death", "Slowly but surely, dealing with these fissures and administrating the Underworld began to overwhelm Hades and his staff", "Coming down from Olympus, Zeus decided to assist and brought a retinue of his cultists", "\"Deal with the fissures,\" he commanded, \"I will manage the Underworld with Queen Persephone\"", "And so Hades left. Leaving you to appease Zeus and manage the Underworld"])
+metadata/_custom_type_script = "uid://dbal4pmxijlmt"

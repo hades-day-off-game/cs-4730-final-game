@@ -5,7 +5,10 @@ enum Zone { VISITOR, DESK, DRAWER }
 
 const ITEM_LAYOUT_GAP: float = 10.0
 
+signal day_finished(day: Day)
+
 @export var day_data: DayData
+@export var autostart: bool = true
 
 var day: Day
 var current_items: Array[DraggableItem] = []
@@ -22,7 +25,18 @@ var awaiting_verdict: bool = false
 
 
 func _ready() -> void:
-	assert(day_data, "Office is missing a day_data")
+	if autostart:
+		start_day(day_data)
+
+
+func start_day(data: DayData) -> void:
+	assert(data, "Office.start_day called without a DayData")
+	day_data = data
+	awaiting_verdict = false
+	_clear_items()
+	entrant_label.text = ""
+	if drawer.is_open:
+		drawer.toggle()
 	day = Day.new(day_data)
 	day.entrant_arrived.connect(_on_entrant_arrived)
 	day.entrant_resolved.connect(_on_entrant_resolved)
@@ -121,6 +135,7 @@ func _on_day_ended() -> void:
 	for i in day.verdicts.size():
 		print("  %s: %s" % [day_data.entrants[i].display_name, Day.Verdict.keys()[day.verdicts[i]]])
 	print("  mistakes: %d/%d" % [day.mistake_count(), day.verdicts.size()])
+	day_finished.emit(day)
 
 
 func _on_item_returned(item: DraggableItem) -> void:

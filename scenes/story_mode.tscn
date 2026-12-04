@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ds8klai5h0y7j"]
+
+[ext_resource type="PackedScene" uid="uid://cujijtt34wul7" path="res://scenes/office.tscn" id="1_6niow"]
+[ext_resource type="Script" uid="uid://b6hbov51b1g1c" path="res://src/story_mode.gd" id="1_gj8dc"]
+[ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="2_bj5vn"]
+[ext_resource type="Resource" uid="uid://b8kquptogotqw" path="res://assets/resources/days/day_1.tres" id="3_x13u0"]
+[ext_resource type="Resource" uid="uid://c57i2bxtvwl33" path="res://assets/resources/days/day_2.tres" id="4_27ep6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bj5vn"]
+
+[node name="StoryMode" type="Node" unique_id=94218317]
+script = ExtResource("1_gj8dc")
+days = Array[ExtResource("2_bj5vn")]([ExtResource("3_x13u0"), ExtResource("4_27ep6")])
+
+[node name="Office" parent="." unique_id=458668919 instance=ExtResource("1_6niow")]
+visible = false
+
+[node name="Cutscene" type="Control" parent="." unique_id=988602254]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Cutscene" unique_id=197179720]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -75.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "[Missing cutscene text]"
+label_settings = SubResource("LabelSettings_bj5vn")
+horizontal_alignment = 1
+autowrap_mode = 2
