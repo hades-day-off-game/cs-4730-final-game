@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bl4xvi83x4r2e" path="res://scenes/coin.tscn" id="3_t15ui"]
 [ext_resource type="Script" uid="uid://cnerv2s01lx0c" path="res://src/data/coin_data.gd" id="4_8ywup"]
 [ext_resource type="Script" uid="uid://dqy7y2kyttaf1" path="res://src/data/rules/intake_rule.gd" id="5_0mnkp"]
-[ext_resource type="Texture2D" uid="uid://qb6j10aqc4fb" path="res://assets/people/human3.png" id="5_l7lfs"]
+[ext_resource type="Texture2D" uid="uid://b3tg7k0dmku36" path="res://assets/people/human1.png" id="5_l7lfs"]
 [ext_resource type="Script" uid="uid://x0y3ubwxm2wb" path="res://src/data/rules/at_least_one_coin_rule.gd" id="6_nicei"]
 [ext_resource type="Texture2D" uid="uid://cstog55wc0une" path="res://assets/people/demon.png" id="6_ojaqm"]
 [ext_resource type="Script" uid="uid://ca4bmbyvs0tt0" path="res://src/data/rules/no_invalid_coins_only_rule.gd" id="7_l7lfs"]

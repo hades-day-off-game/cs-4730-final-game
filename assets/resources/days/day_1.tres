@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://defx754apfydo" path="res://assets/people/nymph2.png" id="9_3vnsn"]
 [ext_resource type="Script" uid="uid://x0y3ubwxm2wb" path="res://src/data/rules/at_least_one_coin_rule.gd" id="9_477f1"]
 [ext_resource type="Texture2D" uid="uid://qb6j10aqc4fb" path="res://assets/people/human3.png" id="10_mocwl"]
+[ext_resource type="Texture2D" uid="uid://b3tg7k0dmku36" path="res://assets/people/human1.png" id="11_mocwl"]
 [ext_resource type="Texture2D" uid="uid://bv2g1qcsw68hi" path="res://assets/people/nymph1.png" id="11_nymph1"]
 [ext_resource type="Texture2D" uid="uid://bvlt4b083f3hs" path="res://assets/people/cyclops.png" id="12_cyclops"]
 
@@ -73,6 +74,19 @@ items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_2knxt"), SubResourc
 sprite = ExtResource("10_mocwl")
 metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
 
+[sub_resource type="Resource" id="Resource_sdn75"]
+script = ExtResource("7_coin")
+variant = 2
+scene = ExtResource("3_t7oa3")
+metadata/_custom_type_script = "uid://cnerv2s01lx0c"
+
+[sub_resource type="Resource" id="Resource_nhjo4"]
+script = ExtResource("1_fc2lo")
+display_name = "Atomic Blonde"
+items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_sdn75")])
+sprite = ExtResource("11_mocwl")
+metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
+
 [sub_resource type="Resource" id="Resource_477f1"]
 script = ExtResource("9_477f1")
 metadata/_custom_type_script = "uid://x0y3ubwxm2wb"
@@ -80,4 +94,4 @@ metadata/_custom_type_script = "uid://x0y3ubwxm2wb"
 [resource]
 script = ExtResource("6_2oplw")
 rules = Array[ExtResource("7_t7oa3")]([SubResource("Resource_477f1")])
-entrants = Array[ExtResource("1_fc2lo")]([SubResource("Resource_ada"), SubResource("Resource_tomas"), SubResource("Resource_henrik"), SubResource("Resource_hub07")])
+entrants = Array[ExtResource("1_fc2lo")]([SubResource("Resource_ada"), SubResource("Resource_tomas"), SubResource("Resource_henrik"), SubResource("Resource_hub07"), SubResource("Resource_nhjo4")])

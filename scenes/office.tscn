@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://11elxy8pgbri" path="res://assets/drawer_separated.png" id="7_fmddn"]
 [ext_resource type="PackedScene" uid="uid://pu31nbr806dg" path="res://scenes/weighing_scale.tscn" id="7_scale"]
 [ext_resource type="Script" uid="uid://dspbn5hb7s5w" path="res://src/drawer.gd" id="8_drawer"]
-[ext_resource type="PackedScene" path="res://scenes/handbook.tscn" id="9_handbook"]
+[ext_resource type="PackedScene" uid="uid://bynoniu3v0ff2" path="res://scenes/handbook.tscn" id="9_handbook"]
 
 [node name="Office" type="Control" unique_id=458668919]
 layout_mode = 3
