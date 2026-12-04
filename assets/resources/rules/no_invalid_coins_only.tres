@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="NoCounterfeitCoinsRule" format=3]
+[gd_resource type="Resource" script_class="NoInvalidCoinsOnlyRule" format=3]
 
 [ext_resource type="Script" uid="uid://ca4bmbyvs0tt0" path="res://src/data/rules/no_invalid_coins_only_rule.gd" id="1_rule"]
 
