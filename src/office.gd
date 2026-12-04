@@ -1,7 +1,7 @@
 class_name Office
 extends Control
 
-enum Zone { VISITOR, DESK }
+enum Zone { VISITOR, DESK, DRAWER }
 
 const ITEM_LAYOUT_GAP: float = 10.0
 
@@ -17,7 +17,8 @@ var awaiting_verdict: bool = false
 @onready var intake_items: Control = $IntakeItems
 @onready var entrant_label: Label = $EntrantLabel
 @onready var entrant_line: EntrantLine = $EntrantLine
-@onready var weighing_scale: WeighingScale = $WeighingScale
+@onready var drawer: Drawer = $Drawer
+@onready var weighing_scale: WeighingScale = $Drawer/WeighingScale
 
 
 func _ready() -> void:
@@ -43,14 +44,19 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func zone_at(point: Vector2) -> Zone:
+	if drawer.get_zone_rect().has_point(point):
+		return Zone.DRAWER
 	if visitor_zone.get_global_rect().has_point(point):
 		return Zone.VISITOR
 	return Zone.DESK
 
 
 func get_zone_rect(zone: Zone) -> Rect2:
-	if zone == Zone.VISITOR:
-		return visitor_zone.get_global_rect()
+	match zone:
+		Zone.VISITOR:
+			return visitor_zone.get_global_rect()
+		Zone.DRAWER:
+			return drawer.get_zone_rect()
 	return desk_zone.get_global_rect()
 
 
@@ -66,6 +72,8 @@ func try_place_on_scale(item: DraggableItem) -> bool:
 	var coin := item.data as CoinData
 	if coin == null or not weighing_scale.accepts_drop(item.get_global_rect().get_center()):
 		return false
+	item.set_zone(Zone.DRAWER)
+	item.reparent(drawer.items)
 	return weighing_scale.place(item, coin.weight)
 
 

@@ -8,6 +8,8 @@ const DESK_LIFT_OFFSET: Vector2 = Vector2(-2, -2)
 const DESK_DROP_DURATION: float = 0.09
 const FALL_GRAVITY: float = 900.0
 const DESK_LANDING_DECEL: float = 2400.0
+const RAISED_Z_INDEX: int = 1
+const NO_CLIP: Rect2 = Rect2(-100000, -100000, 200000, 200000)
 
 @export var title: String = "[Unnamed Draggable Item]"
 @export var visitor_texture: TextureRect
@@ -64,6 +66,7 @@ func _gui_input(event: InputEvent) -> void:
 				_start_drag()
 			elif is_dragging:
 				_end_drag()
+			accept_event()
 	elif event is InputEventMouseMotion and is_dragging:
 		_drag_to(get_global_mouse_position())
 		accept_event()
@@ -84,7 +87,8 @@ func set_zone(new_zone: Office.Zone) -> void:
 	zone = new_zone
 	var new_texture: TextureRect = _get_texture_for(new_zone)
 	size = new_texture.size
-	_set_clip(visitor_texture, office.get_zone_rect(Office.Zone.VISITOR))
+	_set_clip(visitor_texture, NO_CLIP if new_zone == Office.Zone.DRAWER
+			else office.get_zone_rect(Office.Zone.VISITOR))
 	_set_clip(desk_texture, office.get_zone_rect(Office.Zone.DESK))
 	_update_textures()
 
@@ -120,13 +124,14 @@ func _start_drag() -> void:
 	if snap_tween:
 		snap_tween.kill()
 	_stop_falling()
+	grab_uv = get_local_mouse_position() / size
 	office.remove_from_scale(self)
 	desk_shadow_texture.position = -DESK_LIFT_OFFSET
 	is_dragging = true
+	z_index = RAISED_Z_INDEX
 	move_to_front()
-	grab_uv = get_local_mouse_position() / size
 	desk_shadow_texture.visible = true
-	_update_textures()
+	_drag_to(get_global_mouse_position())
 
 
 func _drag_to(point: Vector2) -> void:
@@ -139,11 +144,12 @@ func _drag_to(point: Vector2) -> void:
 
 func _end_drag() -> void:
 	is_dragging = false
+	z_index = 0
 	_update_textures()
 	
 	if office.try_place_on_scale(self):
-		desk_shadow_texture.visible = false
 		return
+	_update_parent()
 	
 	if zone == Office.Zone.VISITOR and not office.is_in_hands(self):
 		desk_shadow_texture.visible = false
@@ -171,6 +177,12 @@ func _end_drag() -> void:
 		returned_to_visitor.emit(self)
 
 
+func _update_parent() -> void:
+	var target: Control = office.drawer.items if zone == Office.Zone.DRAWER else office.intake_items
+	if get_parent() != target:
+		reparent(target)
+
+
 func _start_falling() -> void:
 	is_falling = true
 	velocity = 0.0
@@ -192,7 +204,7 @@ func _fall_step(delta: float) -> void:
 		elif office.is_in_hands(self):
 			_stop_falling()
 			returned_to_visitor.emit(self)
-		elif office.zone_at(get_global_rect().get_center()) == Office.Zone.DESK:
+		elif office.zone_at(get_global_rect().get_center()) != Office.Zone.VISITOR:
 			_land_on_desk()
 		return
 	
@@ -226,6 +238,14 @@ func _set_desk_lift(amount: float) -> void:
 
 
 func _update_textures() -> void:
+	if zone == Office.Zone.DRAWER:
+		visitor_texture.position = Vector2.ZERO
+		visitor_texture.visible = true
+		desk_texture.visible = false
+		desk_shadow_texture.visible = false
+		return
+	if is_dragging:
+		desk_shadow_texture.visible = true
 	var other_zone: Office.Zone = Office.Zone.VISITOR if zone == Office.Zone.DESK else Office.Zone.DESK
 	var current_texture: TextureRect = _get_texture_for(zone)
 	var other_texture: TextureRect = _get_texture_for(other_zone)
