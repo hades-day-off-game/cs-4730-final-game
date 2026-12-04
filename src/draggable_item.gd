@@ -83,6 +83,10 @@ func is_returned() -> bool:
 	return not is_dragging and not is_falling and office.is_in_hands(self)
 
 
+func can_be_handed_over() -> bool:
+	return true
+
+
 func set_zone(new_zone: Office.Zone) -> void:
 	zone = new_zone
 	var new_texture: TextureRect = _get_texture_for(new_zone)
@@ -151,7 +155,7 @@ func _end_drag() -> void:
 		return
 	_update_parent()
 	
-	if zone == Office.Zone.VISITOR and not office.is_in_hands(self):
+	if zone == Office.Zone.VISITOR and not (can_be_handed_over() and office.is_in_hands(self)):
 		desk_shadow_texture.visible = false
 		var visitor_rect: Rect2 = office.get_zone_rect(Office.Zone.VISITOR)
 		global_position.x = clampf(global_position.x, visitor_rect.position.x,
@@ -201,7 +205,7 @@ func _fall_step(delta: float) -> void:
 		global_position.y += velocity * delta
 		if office.try_place_on_scale(self):
 			_stop_falling()
-		elif office.is_in_hands(self):
+		elif can_be_handed_over() and office.is_in_hands(self):
 			_stop_falling()
 			returned_to_visitor.emit(self)
 		elif office.zone_at(get_global_rect().get_center()) != Office.Zone.VISITOR:

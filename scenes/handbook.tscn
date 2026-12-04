@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/items/handbook_item.gd" id="1_book"]
+[ext_resource type="Texture2D" uid="uid://epeqybo8mgv6" path="res://assets/desk_tools/handbook/small_closedbook.png" id="2_closed"]
+[ext_resource type="Texture2D" uid="uid://5ah24lmhyyvt" path="res://assets/desk_tools/handbook/openbook1.png" id="3_open"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_page"]
+line_spacing = 0.0
+font_size = 6
+font_color = Color(0.24, 0.15, 0.1, 1)
+
+[node name="Handbook" type="Control" unique_id=1405329188 node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 29.0
+offset_bottom = 32.0
+script = ExtResource("1_book")
+title = "Handbook"
+visitor_texture = NodePath("VisitorTexture")
+desk_texture = NodePath("DeskTexture")
+desk_shadow_texture = NodePath("DeskTexture/DeskShadowTexture")
+
+[node name="VisitorTexture" type="TextureRect" parent="." unique_id=1771203946]
+layout_mode = 0
+offset_right = 29.0
+offset_bottom = 32.0
+texture = ExtResource("2_closed")
+
+[node name="DeskTexture" type="TextureRect" parent="." unique_id=640219733]
+visible = false
+layout_mode = 0
+offset_right = 110.0
+offset_bottom = 71.0
+texture = ExtResource("3_open")
+
+[node name="DeskShadowTexture" type="TextureRect" parent="DeskTexture" unique_id=1192086354]
+modulate = Color(0, 0, 0, 0.35)
+show_behind_parent = true
+layout_mode = 0
+offset_right = 110.0
+offset_bottom = 71.0
+texture = ExtResource("3_open")
+
+[node name="LeftPage" type="Label" parent="DeskTexture" unique_id=287419563]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 52.0
+offset_bottom = 62.0
+label_settings = SubResource("LabelSettings_page")
+autowrap_mode = 3
+clip_text = true
+
+[node name="RightPage" type="Label" parent="DeskTexture" unique_id=1918263750]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 6.0
+offset_right = 102.0
+offset_bottom = 62.0
+label_settings = SubResource("LabelSettings_page")
+autowrap_mode = 3
+clip_text = true

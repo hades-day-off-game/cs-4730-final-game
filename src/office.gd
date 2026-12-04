@@ -22,9 +22,12 @@ var awaiting_verdict: bool = false
 @onready var entrant_line: EntrantLine = $EntrantLine
 @onready var drawer: Drawer = $Drawer
 @onready var weighing_scale: WeighingScale = $Drawer/WeighingScale
+@onready var handbook: HandbookItem = $Drawer/Items/Handbook
 
 
 func _ready() -> void:
+	handbook.office = self
+	handbook.set_zone(Zone.DRAWER)
 	if autostart:
 		start_day(day_data)
 
@@ -41,6 +44,7 @@ func start_day(data: DayData) -> void:
 	day.entrant_arrived.connect(_on_entrant_arrived)
 	day.entrant_resolved.connect(_on_entrant_resolved)
 	day.day_ended.connect(_on_day_ended)
+	handbook.set_rules(day_data.rules)
 	entrant_line.setup(day_data.entrants)
 	day.start()
 
