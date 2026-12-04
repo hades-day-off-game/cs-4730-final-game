@@ -120,6 +120,7 @@ func _start_drag() -> void:
 	if snap_tween:
 		snap_tween.kill()
 	_stop_falling()
+	office.remove_from_scale(self)
 	desk_shadow_texture.position = -DESK_LIFT_OFFSET
 	is_dragging = true
 	move_to_front()
@@ -139,6 +140,10 @@ func _drag_to(point: Vector2) -> void:
 func _end_drag() -> void:
 	is_dragging = false
 	_update_textures()
+	
+	if office.try_place_on_scale(self):
+		desk_shadow_texture.visible = false
+		return
 	
 	if zone == Office.Zone.VISITOR and not office.is_in_hands(self):
 		desk_shadow_texture.visible = false
@@ -182,7 +187,9 @@ func _fall_step(delta: float) -> void:
 	if zone == Office.Zone.VISITOR:
 		velocity += FALL_GRAVITY * delta
 		global_position.y += velocity * delta
-		if office.is_in_hands(self):
+		if office.try_place_on_scale(self):
+			_stop_falling()
+		elif office.is_in_hands(self):
 			_stop_falling()
 			returned_to_visitor.emit(self)
 		elif office.zone_at(get_global_rect().get_center()) == Office.Zone.DESK:

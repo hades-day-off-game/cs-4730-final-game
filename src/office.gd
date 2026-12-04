@@ -17,6 +17,7 @@ var awaiting_verdict: bool = false
 @onready var intake_items: Control = $IntakeItems
 @onready var entrant_label: Label = $EntrantLabel
 @onready var entrant_line: EntrantLine = $EntrantLine
+@onready var weighing_scale: WeighingScale = $WeighingScale
 
 
 func _ready() -> void:
@@ -59,6 +60,17 @@ func get_hands_rect() -> Rect2:
 
 func is_in_hands(item: DraggableItem) -> bool:
 	return get_hands_rect().has_point(item.get_global_rect().get_center())
+
+
+func try_place_on_scale(item: DraggableItem) -> bool:
+	var coin := item.data as CoinData
+	if coin == null or not weighing_scale.accepts_drop(item.get_global_rect().get_center()):
+		return false
+	return weighing_scale.place(item, coin.weight)
+
+
+func remove_from_scale(item: DraggableItem) -> void:
+	weighing_scale.remove(item)
 
 
 func all_items_returned() -> bool:

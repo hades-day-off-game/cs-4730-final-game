@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://c57i2bxtvwl33"]
+
+[ext_resource type="Script" uid="uid://dsqxj3ffmjewd" path="res://src/data/entrant_data.gd" id="1_2w078"]
+[ext_resource type="Script" uid="uid://6wau6mc7juqj" path="res://src/data/intake_item_data.gd" id="2_h0xaq"]
+[ext_resource type="Script" uid="uid://dqy7y2kyttaf1" path="res://src/data/rules/intake_rule.gd" id="2_iv35c"]
+[ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="3_25qfo"]
+[ext_resource type="PackedScene" uid="uid://bl4xvi83x4r2e" path="res://scenes/coin.tscn" id="3_mar2u"]
+[ext_resource type="PackedScene" uid="uid://du3x7bws6idik" path="res://scenes/prototype_document.tscn" id="3_otl8c"]
+[ext_resource type="Script" uid="uid://cnerv2s01lx0c" path="res://src/data/coin_data.gd" id="4_2rysa"]
+[ext_resource type="Script" uid="uid://dlbkavksjga8v" path="res://src/data/document_data.gd" id="4_5xgvs"]
+[ext_resource type="Script" uid="uid://x0y3ubwxm2wb" path="res://src/data/rules/at_least_one_coin_rule.gd" id="6_vp6nh"]
+[ext_resource type="Script" uid="uid://ca4bmbyvs0tt0" path="res://src/data/rules/no_invalid_coins_only_rule.gd" id="7_otl8c"]
+[ext_resource type="Script" uid="uid://ch7jfxqbebimg" path="res://src/data/rules/medium_weight_coin_rule.gd" id="8_5xgvs"]
+[ext_resource type="Script" uid="uid://3vqbfv30peel" path="res://src/data/rules/requires_document_rule.gd" id="8_mvt6y"]
+[ext_resource type="Script" uid="uid://c24j0wgvyo0il" path="res://src/data/rules/name_matches_document_rule.gd" id="9_icujo"]
+
+[sub_resource type="Resource" id="Resource_0h5c4"]
+script = ExtResource("4_5xgvs")
+holder_name = "Michael Jackson"
+scene = ExtResource("3_otl8c")
+metadata/_custom_type_script = "uid://dlbkavksjga8v"
+
+[sub_resource type="Resource" id="Resource_bma23"]
+script = ExtResource("4_2rysa")
+scene = ExtResource("3_mar2u")
+metadata/_custom_type_script = "uid://cnerv2s01lx0c"
+
+[sub_resource type="Resource" id="Resource_n4wwk"]
+script = ExtResource("1_2w078")
+display_name = "Michael Jackson"
+items = Array[ExtResource("2_h0xaq")]([SubResource("Resource_0h5c4"), SubResource("Resource_bma23")])
+metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
+
+[sub_resource type="Resource" id="Resource_0vlha"]
+script = ExtResource("4_5xgvs")
+holder_name = "scarlett"
+scene = ExtResource("3_otl8c")
+metadata/_custom_type_script = "uid://dlbkavksjga8v"
+
+[sub_resource type="Resource" id="Resource_gym01"]
+script = ExtResource("4_2rysa")
+weight = 0
+scene = ExtResource("3_mar2u")
+metadata/_custom_type_script = "uid://cnerv2s01lx0c"
+
+[sub_resource type="Resource" id="Resource_sslrx"]
+script = ExtResource("1_2w078")
+display_name = "scarlett"
+items = Array[ExtResource("2_h0xaq")]([SubResource("Resource_0vlha"), SubResource("Resource_gym01")])
+metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
+
+[sub_resource type="Resource" id="Resource_bqk2m"]
+script = ExtResource("4_5xgvs")
+holder_name = "Mack"
+scene = ExtResource("3_otl8c")
+metadata/_custom_type_script = "uid://dlbkavksjga8v"
+
+[sub_resource type="Resource" id="Resource_dod6i"]
+script = ExtResource("4_2rysa")
+weight = 2
+scene = ExtResource("3_mar2u")
+metadata/_custom_type_script = "uid://cnerv2s01lx0c"
+
+[sub_resource type="Resource" id="Resource_ahn3b"]
+script = ExtResource("1_2w078")
+display_name = "Mack"
+items = Array[ExtResource("2_h0xaq")]([SubResource("Resource_bqk2m"), SubResource("Resource_dod6i")])
+metadata/_custom_type_script = "uid://dsqxj3ffmjewd"
+
+[sub_resource type="Resource" id="Resource_mvt6y"]
+script = ExtResource("8_mvt6y")
+metadata/_custom_type_script = "uid://3vqbfv30peel"
+
+[sub_resource type="Resource" id="Resource_icujo"]
+script = ExtResource("9_icujo")
+metadata/_custom_type_script = "uid://c24j0wgvyo0il"
+
+[sub_resource type="Resource" id="Resource_fur6h"]
+script = ExtResource("6_vp6nh")
+metadata/_custom_type_script = "uid://x0y3ubwxm2wb"
+
+[sub_resource type="Resource" id="Resource_nha4n"]
+script = ExtResource("7_otl8c")
+metadata/_custom_type_script = "uid://ca4bmbyvs0tt0"
+
+[sub_resource type="Resource" id="Resource_3jjvw"]
+script = ExtResource("8_5xgvs")
+metadata/_custom_type_script = "uid://ch7jfxqbebimg"
+
+[resource]
+script = ExtResource("3_25qfo")
+day_number = 2
+rules = Array[ExtResource("2_iv35c")]([SubResource("Resource_mvt6y"), SubResource("Resource_icujo"), SubResource("Resource_fur6h"), SubResource("Resource_nha4n"), SubResource("Resource_3jjvw")])
+entrants = Array[ExtResource("1_2w078")]([SubResource("Resource_n4wwk"), SubResource("Resource_sslrx"), SubResource("Resource_ahn3b")])
+metadata/_custom_type_script = "uid://bnpivapgtete1"

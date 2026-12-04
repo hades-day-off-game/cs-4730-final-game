@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://pu31nbr806dg"]
+
+[ext_resource type="Texture2D" uid="uid://djbh83e4a8l1d" path="res://assets/desk_tools/weighing_scale/scale_stand.png" id="1_av3jo"]
+[ext_resource type="Script" uid="uid://dhgg5mwp6bvk0" path="res://src/weighing_scale.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://uobkvw3yofj5" path="res://assets/desk_tools/weighing_scale/scale_bar.png" id="2_ne5ds"]
+[ext_resource type="Texture2D" uid="uid://blng76eucf7vq" path="res://assets/desk_tools/weighing_scale/scale_bowl.png" id="3_arb66"]
+[ext_resource type="Texture2D" uid="uid://cdk0v8tjf3uko" path="res://assets/desk_tools/weighing_scale/small_gold_coin.png" id="5_arb66"]
+
+[node name="WeighingScale" type="Control" unique_id=1758527690]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 82.0
+offset_bottom = 71.0
+mouse_filter = 2
+script = ExtResource("1_script")
+tip_degrees = null
+wiggle_duration = null
+wiggle_degrees = null
+wiggles_per_second = null
+
+[node name="ScaleStand" type="TextureRect" parent="." unique_id=694287737]
+layout_mode = 0
+offset_right = 82.0
+offset_bottom = 71.0
+mouse_filter = 2
+texture = ExtResource("1_av3jo")
+
+[node name="ScaleBar" type="TextureRect" parent="." unique_id=1847971990]
+layout_mode = 0
+offset_right = 82.0
+offset_bottom = 71.0
+pivot_offset = Vector2(41, 29)
+mouse_filter = 2
+texture = ExtResource("2_ne5ds")
+
+[node name="LeftHook" type="Control" parent="ScaleBar" unique_id=402918377]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 34.0
+offset_right = 12.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="ScaleBowl" type="TextureRect" parent="ScaleBar/LeftHook" unique_id=1360407505]
+layout_mode = 0
+offset_left = -41.0
+offset_top = -26.0
+offset_right = 41.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = ExtResource("3_arb66")
+
+[node name="GoldCoin" type="TextureRect" parent="ScaleBar/LeftHook" unique_id=817364025]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 5.0
+offset_right = 7.0
+offset_bottom = 17.0
+mouse_filter = 2
+texture = ExtResource("5_arb66")
+
+[node name="RightHook" type="Control" parent="ScaleBar" unique_id=1729384650]
+anchors_preset = 0
+offset_left = 69.0
+offset_top = 34.0
+offset_right = 69.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="ScaleBowl" type="TextureRect" parent="ScaleBar/RightHook" unique_id=1948116203]
+layout_mode = 0
+offset_left = -41.0
+offset_top = -26.0
+offset_right = 41.0
+offset_bottom = 45.0
+mouse_filter = 2
+texture = ExtResource("3_arb66")

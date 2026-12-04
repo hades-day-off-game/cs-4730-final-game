@@ -3,5 +3,5 @@ class_name IntakeRule
 extends Resource
 
 
-func check(_entrant: EntrantData) -> String:
-	return ""
+@abstract
+func check(_entrant: EntrantData) -> String
