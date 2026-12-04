@@ -4,7 +4,7 @@ extends IntakeRule
 
 func _init() -> void:
 	title = "No Counterfeits"
-	description = "At least one coin must be genuine."
+	description = "A valid is has a human face looking right with no eyes"
 
 
 func check(entrant: EntrantData) -> String:

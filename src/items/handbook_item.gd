@@ -1,6 +1,8 @@
 class_name HandbookItem
 extends DraggableItem
 
+@export var page_edge_width: float = 12.0
+
 var pages: Array[String] = []
 var spread: int = 0
 
@@ -22,6 +24,30 @@ func set_rules(rules: Array[IntakeRule]) -> void:
 
 func can_be_handed_over() -> bool:
 	return false
+
+
+func _gui_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click and click.button_index == MOUSE_BUTTON_LEFT and click.pressed \
+			and zone == Office.Zone.DESK and not is_dragging and not is_falling:
+		var x: float = get_local_mouse_position().x
+		if x < page_edge_width:
+			_turn(-1)
+			accept_event()
+			return
+		if x > size.x - page_edge_width:
+			_turn(1)
+			accept_event()
+			return
+	super._gui_input(event)
+
+
+func _turn(direction: int) -> void:
+	var last_spread: int = floori(maxi(pages.size() - 1, 0) / 2.0)
+	var new_spread: int = clampi(spread + direction, 0, last_spread)
+	if new_spread != spread:
+		spread = new_spread
+		_show_spread()
 
 
 func _show_spread() -> void:

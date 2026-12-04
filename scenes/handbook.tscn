@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bynoniu3v0ff2"]
 
-[ext_resource type="Script" path="res://src/items/handbook_item.gd" id="1_book"]
+[ext_resource type="Script" uid="uid://c2n0jlcxcjv3" path="res://src/items/handbook_item.gd" id="1_book"]
 [ext_resource type="Texture2D" uid="uid://epeqybo8mgv6" path="res://assets/desk_tools/handbook/small_closedbook.png" id="2_closed"]
 [ext_resource type="Texture2D" uid="uid://5ah24lmhyyvt" path="res://assets/desk_tools/handbook/openbook1.png" id="3_open"]
 
