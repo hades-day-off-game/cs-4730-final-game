@@ -6,9 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://du3x7bws6idik" path="res://scenes/prototype_document.tscn" id="4_3mfq7"]
 [ext_resource type="Script" uid="uid://dlbkavksjga8v" path="res://src/data/document_data.gd" id="5_477f1"]
 [ext_resource type="Script" uid="uid://bnpivapgtete1" path="res://src/data/day_data.gd" id="6_2oplw"]
+[ext_resource type="Script" uid="uid://cnerv2s01lx0c" path="res://src/data/coin_data.gd" id="7_coin"]
 
 [sub_resource type="Resource" id="Resource_ada_coin"]
-script = ExtResource("2_0tp0l")
+script = ExtResource("7_coin")
+variant = 1
 scene = ExtResource("3_t7oa3")
 
 [sub_resource type="Resource" id="Resource_ada_doc"]
@@ -36,11 +38,12 @@ expected_verdict = 0
 items = Array[ExtResource("2_0tp0l")]([SubResource("Resource_tomas_doc")])
 
 [sub_resource type="Resource" id="Resource_henrik_coin_1"]
-script = ExtResource("2_0tp0l")
+script = ExtResource("7_coin")
 scene = ExtResource("3_t7oa3")
 
 [sub_resource type="Resource" id="Resource_henrik_coin_2"]
-script = ExtResource("2_0tp0l")
+script = ExtResource("7_coin")
+variant = 5
 scene = ExtResource("3_t7oa3")
 
 [sub_resource type="Resource" id="Resource_henrik"]

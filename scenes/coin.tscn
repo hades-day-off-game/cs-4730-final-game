@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bl4xvi83x4r2e"]
 
-[ext_resource type="Script" uid="uid://dnqgwb4my0kdd" path="res://src/draggable_item.gd" id="1_rwqht"]
-[ext_resource type="Texture2D" uid="uid://dqn1yyj0pkejh" path="res://assets/intake items/small_coin_sprite.png" id="2_small"]
-[ext_resource type="Texture2D" uid="uid://dihf3v6qhtkwc" path="res://assets/intake items/large_good_coin_1_sprite.png" id="3_large"]
+[ext_resource type="Script" path="res://src/items/coin_item.gd" id="1_rwqht"]
+[ext_resource type="Texture2D" uid="uid://dqn1yyj0pkejh" path="res://assets/intake items/coins/small_coin.png" id="2_small"]
+[ext_resource type="Texture2D" uid="uid://dihf3v6qhtkwc" path="res://assets/intake items/coins/large_good_coin_1.png" id="3_large"]
 
 [node name="Coin" type="Control" unique_id=83779499 node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
 layout_mode = 3
@@ -14,7 +14,6 @@ title = "Coin"
 visitor_texture = NodePath("VisitorTexture")
 desk_texture = NodePath("DeskTexture")
 desk_shadow_texture = NodePath("DeskTexture/DeskShadowTexture")
-metadata/_custom_type_script = "uid://dnqgwb4my0kdd"
 
 [node name="VisitorTexture" type="TextureRect" parent="." unique_id=1938211407]
 layout_mode = 0
