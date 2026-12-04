@@ -37,9 +37,9 @@ border_width = 2.0
 [node name="HandsZone" type="ReferenceRect" parent="." unique_id=1873402291]
 layout_mode = 0
 offset_left = 120.0
-offset_top = 65.0
+offset_top = 60.0
 offset_right = 200.0
-offset_bottom = 75.0
+offset_bottom = 72.0
 mouse_filter = 2
 border_color = Color(0.3, 0.85, 0.35, 1)
 border_width = 2.0
