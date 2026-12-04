@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b76m2yahrku1p" path="res://src/office.gd" id="1_n0wcf"]
 [ext_resource type="Texture2D" uid="uid://ng44io7bp13y" path="res://assets/prototypes/basic screen.png" id="2_7jj4f"]
 [ext_resource type="Resource" uid="uid://b8kquptogotqw" path="res://assets/resources/days/day_01.tres" id="2_jwaux"]
+[ext_resource type="Texture2D" uid="uid://bltau8ak6rpwl" path="res://assets/desk.png" id="4_hub07"]
 [ext_resource type="Script" uid="uid://buhc55kul0pef" path="res://src/entrant_line.gd" id="4_line"]
 [ext_resource type="Texture2D" uid="uid://cxu0aag27yoqy" path="res://icon.svg" id="5_qphb6"]
 
@@ -19,14 +20,14 @@ day_data = ExtResource("2_jwaux")
 [node name="VisitorZone" type="ReferenceRect" parent="." unique_id=1152729346]
 layout_mode = 0
 offset_right = 320.0
-offset_bottom = 78.0
+offset_bottom = 75.0
 mouse_filter = 2
 border_color = Color(0.66656864, 0.6665687, 0.66656864, 1)
 border_width = 2.0
 
 [node name="DeskZone" type="ReferenceRect" parent="." unique_id=269144413]
 layout_mode = 0
-offset_top = 78.0
+offset_top = 75.0
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
@@ -42,14 +43,18 @@ texture = ExtResource("2_7jj4f")
 [node name="EntrantLine" type="Control" parent="." unique_id=902118437]
 clip_contents = true
 anchors_preset = 0
-offset_left = 92.0
-offset_top = 2.0
-offset_right = 222.0
-offset_bottom = 72.0
+offset_right = 320.0
+offset_bottom = 75.0
 mouse_filter = 2
 script = ExtResource("4_line")
 placeholder_sprite = ExtResource("5_qphb6")
 walk_up_duration = 2.5
+
+[node name="Desk" type="TextureRect" parent="." unique_id=56386414]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("4_hub07")
 
 [node name="EntrantLabel" type="Label" parent="." unique_id=1583920471]
 layout_mode = 0

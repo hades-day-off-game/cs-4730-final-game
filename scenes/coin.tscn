@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bl4xvi83x4r2e"]
 
 [ext_resource type="Script" uid="uid://dnqgwb4my0kdd" path="res://src/draggable_item.gd" id="1_rwqht"]
-[ext_resource type="Texture2D" uid="uid://dqn1yyj0pkejh" path="res://assets/small_coin_sprite.png" id="2_small"]
-[ext_resource type="Texture2D" uid="uid://dihf3v6qhtkwc" path="res://assets/large_good_coin_1_sprite.png" id="3_large"]
+[ext_resource type="Texture2D" uid="uid://dqn1yyj0pkejh" path="res://assets/intake items/small_coin_sprite.png" id="2_small"]
+[ext_resource type="Texture2D" uid="uid://dihf3v6qhtkwc" path="res://assets/intake items/large_good_coin_1_sprite.png" id="3_large"]
 
 [node name="Coin" type="Control" unique_id=83779499 node_paths=PackedStringArray("visitor_texture", "desk_texture", "desk_shadow_texture")]
 layout_mode = 3
