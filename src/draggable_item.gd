@@ -6,6 +6,8 @@ signal returned_to_visitor(item: DraggableItem)
 const ZONE_CLIP_SHADER: Shader = preload("res://assets/zone_clip.gdshader")
 const DESK_LIFT_OFFSET: Vector2 = Vector2(-2, -2)
 const DESK_DROP_DURATION: float = 0.09
+const FALL_GRAVITY: float = 900.0
+const DESK_LANDING_DECEL: float = 2400.0
 
 @export var title: String = "[Unnamed Draggable Item]"
 @export var visitor_texture: TextureRect
@@ -19,10 +21,14 @@ var is_dragging: bool = false
 var grab_uv: Vector2 = Vector2.ZERO
 var snap_tween: Tween
 var hit_masks: Dictionary[TextureRect, BitMap] = {}
+var is_falling: bool = false
+var velocity: float = 0.0
+var landing_speed: float = 0.0
 
 
 func _ready() -> void:
 	_assertions()
+	set_process(false)
 	
 	desk_shadow_texture.visible = false
 	desk_shadow_texture.position = -DESK_LIFT_OFFSET
@@ -32,6 +38,11 @@ func _ready() -> void:
 	_add_clip_material(desk_texture)
 	_build_hit_mask(visitor_texture)
 	_build_hit_mask(desk_texture)
+
+
+func _process(delta: float) -> void:
+	if is_falling:
+		_fall_step(delta)
 
 
 func _has_point(point: Vector2) -> bool:
@@ -66,7 +77,7 @@ func apply_data(item_data: IntakeItemData) -> void:
 
 
 func is_returned() -> bool:
-	return zone == Office.Zone.VISITOR and not is_dragging
+	return not is_dragging and not is_falling and office.is_in_hands(self)
 
 
 func set_zone(new_zone: Office.Zone) -> void:
@@ -108,6 +119,7 @@ func _build_hit_mask(view: TextureRect) -> void:
 func _start_drag() -> void:
 	if snap_tween:
 		snap_tween.kill()
+	_stop_falling()
 	desk_shadow_texture.position = -DESK_LIFT_OFFSET
 	is_dragging = true
 	move_to_front()
@@ -128,7 +140,16 @@ func _end_drag() -> void:
 	is_dragging = false
 	_update_textures()
 	
-	var area: Rect2 = office.get_zone_rect(zone)
+	if zone == Office.Zone.VISITOR and not office.is_in_hands(self):
+		desk_shadow_texture.visible = false
+		var visitor_rect: Rect2 = office.get_zone_rect(Office.Zone.VISITOR)
+		global_position.x = clampf(global_position.x, visitor_rect.position.x,
+				visitor_rect.end.x - size.x)
+		_start_falling()
+		return
+	
+	var area: Rect2 = office.get_hands_rect() if zone == Office.Zone.VISITOR \
+			else office.get_zone_rect(zone)
 	var target: Vector2 = global_position.clamp(area.position, area.end - size)
 	snap_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	snap_tween.tween_property(self, "global_position", target, 0.12)
@@ -143,6 +164,53 @@ func _end_drag() -> void:
 	
 	if zone == Office.Zone.VISITOR:
 		returned_to_visitor.emit(self)
+
+
+func _start_falling() -> void:
+	is_falling = true
+	velocity = 0.0
+	set_process(true)
+
+
+func _stop_falling() -> void:
+	is_falling = false
+	velocity = 0.0
+	set_process(false)
+
+
+func _fall_step(delta: float) -> void:
+	if zone == Office.Zone.VISITOR:
+		velocity += FALL_GRAVITY * delta
+		global_position.y += velocity * delta
+		if office.is_in_hands(self):
+			_stop_falling()
+			returned_to_visitor.emit(self)
+		elif office.zone_at(get_global_rect().get_center()) == Office.Zone.DESK:
+			_land_on_desk()
+		return
+	
+	var desk_rect: Rect2 = office.get_zone_rect(Office.Zone.DESK)
+	velocity = maxf(velocity - DESK_LANDING_DECEL * delta, 0.0)
+	global_position.y += velocity * delta
+	if global_position.y + size.y >= desk_rect.end.y:
+		global_position.y = desk_rect.end.y - size.y
+		velocity = 0.0
+	_set_desk_lift(velocity / landing_speed if landing_speed > 0.0 else 0.0)
+	if velocity <= 0.0:
+		desk_shadow_texture.hide()
+		_stop_falling()
+
+
+func _land_on_desk() -> void:
+	var desk_rect: Rect2 = office.get_zone_rect(Office.Zone.DESK)
+	var center_x: float = get_global_rect().get_center().x
+	set_zone(Office.Zone.DESK)
+	global_position = Vector2(
+			clampf(center_x - size.x / 2.0, desk_rect.position.x, desk_rect.end.x - size.x),
+			desk_rect.position.y)
+	landing_speed = velocity
+	desk_shadow_texture.visible = true
+	_set_desk_lift(1.0)
 
 
 func _set_desk_lift(amount: float) -> void:

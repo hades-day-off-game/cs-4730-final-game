@@ -3,7 +3,6 @@ extends Control
 
 enum Zone { VISITOR, DESK }
 
-const ITEM_LAYOUT_START: Vector2 = Vector2(20, 20)
 const ITEM_LAYOUT_GAP: float = 10.0
 
 @export var day_data: DayData
@@ -14,6 +13,7 @@ var awaiting_verdict: bool = false
 
 @onready var visitor_zone: ReferenceRect = $VisitorZone
 @onready var desk_zone: ReferenceRect = $DeskZone
+@onready var hands_zone: ReferenceRect = $HandsZone
 @onready var intake_items: Control = $IntakeItems
 @onready var entrant_label: Label = $EntrantLabel
 @onready var entrant_line: EntrantLine = $EntrantLine
@@ -51,6 +51,14 @@ func get_zone_rect(zone: Zone) -> Rect2:
 	if zone == Zone.VISITOR:
 		return visitor_zone.get_global_rect()
 	return desk_zone.get_global_rect()
+
+
+func get_hands_rect() -> Rect2:
+	return hands_zone.get_global_rect()
+
+
+func is_in_hands(item: DraggableItem) -> bool:
+	return get_hands_rect().has_point(item.get_global_rect().get_center())
 
 
 func all_items_returned() -> bool:
@@ -110,10 +118,14 @@ func _spawn_item(item_data: IntakeItemData) -> void:
 
 
 func _layout_items() -> void:
-	var offset: Vector2 = ITEM_LAYOUT_START
+	var hands: Rect2 = get_hands_rect()
+	var row_width: float = ITEM_LAYOUT_GAP * maxf(current_items.size() - 1, 0)
 	for item in current_items:
-		item.global_position = visitor_zone.global_position + offset
-		offset.x += item.size.x + ITEM_LAYOUT_GAP
+		row_width += item.size.x
+	var x: float = hands.get_center().x - row_width / 2.0
+	for item in current_items:
+		item.global_position = Vector2(x, hands.get_center().y - item.size.y)
+		x += item.size.x + ITEM_LAYOUT_GAP
 
 
 func _clear_items() -> void:
