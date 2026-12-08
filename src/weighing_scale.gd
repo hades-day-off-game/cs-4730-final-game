@@ -40,7 +40,9 @@ func _process(_delta: float) -> void:
 func accepts_drop(point: Vector2) -> bool:
 	if weighed_item != null:
 		return false
-	var area := Rect2(right_hook.global_position + DROP_AREA.position, DROP_AREA.size)
+	var world_scale: Vector2 = get_global_transform().get_scale()
+	var area := Rect2(right_hook.global_position + DROP_AREA.position * world_scale,
+			DROP_AREA.size * world_scale)
 	return area.has_point(point)
 
 
@@ -97,8 +99,10 @@ func _new_tilt_tween() -> Tween:
 
 
 func _follow_bowl() -> void:
+	var item_size: Vector2 = weighed_item.get_global_rect().size
+	var rest_y: float = BOWL_REST_Y * get_global_transform().get_scale().y
 	weighed_item.global_position = right_hook.global_position \
-			+ Vector2(-weighed_item.size.x / 2.0, BOWL_REST_Y - weighed_item.size.y)
+			+ Vector2(-item_size.x / 2.0, rest_y - item_size.y)
 
 
 func _apply_tilt(radians: float) -> void:

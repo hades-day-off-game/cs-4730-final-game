@@ -6,8 +6,8 @@ signal returned_to_visitor(item: DraggableItem)
 const ZONE_CLIP_SHADER: Shader = preload("res://assets/zone_clip.gdshader")
 const DESK_LIFT_OFFSET: Vector2 = Vector2(-2, -2)
 const DESK_DROP_DURATION: float = 0.09
-const FALL_GRAVITY: float = 900.0
-const DESK_LANDING_DECEL: float = 2400.0
+const FALL_GRAVITY: float = 1800.0
+const DESK_LANDING_DECEL: float = 4800.0
 const RAISED_Z_INDEX: int = 1
 const NO_CLIP: Rect2 = Rect2(-100000, -100000, 200000, 200000)
 
@@ -142,7 +142,7 @@ func _drag_to(point: Vector2) -> void:
 	var new_zone: Office.Zone = office.zone_at(point)
 	if new_zone != zone:
 		set_zone(new_zone)
-	global_position = point - grab_uv * size
+	global_position = point - grab_uv * _global_size()
 	_update_textures()
 
 
@@ -159,13 +159,13 @@ func _end_drag() -> void:
 		desk_shadow_texture.visible = false
 		var visitor_rect: Rect2 = office.get_zone_rect(Office.Zone.VISITOR)
 		global_position.x = clampf(global_position.x, visitor_rect.position.x,
-				visitor_rect.end.x - size.x)
+				visitor_rect.end.x - _global_size().x)
 		_start_falling()
 		return
 	
 	var area: Rect2 = office.get_hands_rect() if zone == Office.Zone.VISITOR \
 			else office.get_zone_rect(zone)
-	var target: Vector2 = global_position.clamp(area.position, area.end - size)
+	var target: Vector2 = global_position.clamp(area.position, area.end - _global_size())
 	snap_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	snap_tween.tween_property(self, "global_position", target, 0.12)
 	
@@ -215,8 +215,9 @@ func _fall_step(delta: float) -> void:
 	var desk_rect: Rect2 = office.get_zone_rect(Office.Zone.DESK)
 	velocity = maxf(velocity - DESK_LANDING_DECEL * delta, 0.0)
 	global_position.y += velocity * delta
-	if global_position.y + size.y >= desk_rect.end.y:
-		global_position.y = desk_rect.end.y - size.y
+	var height: float = _global_size().y
+	if global_position.y + height >= desk_rect.end.y:
+		global_position.y = desk_rect.end.y - height
 		velocity = 0.0
 	_set_desk_lift(velocity / landing_speed if landing_speed > 0.0 else 0.0)
 	if velocity <= 0.0:
@@ -228,8 +229,9 @@ func _land_on_desk() -> void:
 	var desk_rect: Rect2 = office.get_zone_rect(Office.Zone.DESK)
 	var center_x: float = get_global_rect().get_center().x
 	set_zone(Office.Zone.DESK)
+	var width: float = _global_size().x
 	global_position = Vector2(
-			clampf(center_x - size.x / 2.0, desk_rect.position.x, desk_rect.end.x - size.x),
+			clampf(center_x - width / 2.0, desk_rect.position.x, desk_rect.end.x - width),
 			desk_rect.position.y)
 	landing_speed = velocity
 	desk_shadow_texture.visible = true
@@ -258,8 +260,8 @@ func _update_textures() -> void:
 	other_texture.visible = is_dragging
 	if other_texture.visible:
 		var other_rect: Rect2 = office.get_zone_rect(other_zone)
-		var anchor: Vector2 = get_global_mouse_position().clamp(
-				other_rect.position, other_rect.end) - global_position
+		var anchor: Vector2 = get_global_transform().affine_inverse() \
+				* get_global_mouse_position().clamp(other_rect.position, other_rect.end)
 		other_texture.position = anchor - anchor / size * other_texture.size
 	if is_dragging:
 		desk_texture.position += DESK_LIFT_OFFSET
@@ -267,6 +269,11 @@ func _update_textures() -> void:
 
 func _get_texture_for(office_zone: Office.Zone) -> TextureRect:
 	return desk_texture if office_zone == Office.Zone.DESK else visitor_texture
+
+
+# Size in screen pixels; `size` alone is in local units and ignores the parent's scale.
+func _global_size() -> Vector2:
+	return get_global_rect().size
 
 
 func _apply_data() -> void:

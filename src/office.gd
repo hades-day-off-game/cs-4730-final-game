@@ -3,7 +3,7 @@ extends Control
 
 enum Zone { VISITOR, DESK, DRAWER }
 
-const ITEM_LAYOUT_GAP: float = 10.0
+const ITEM_LAYOUT_GAP: float = 20.0
 
 signal day_finished(day: Day)
 
@@ -168,11 +168,12 @@ func _layout_items() -> void:
 	var hands: Rect2 = get_hands_rect()
 	var row_width: float = ITEM_LAYOUT_GAP * maxf(current_items.size() - 1, 0)
 	for item in current_items:
-		row_width += item.size.x
+		row_width += item.get_global_rect().size.x
 	var x: float = hands.get_center().x - row_width / 2.0
 	for item in current_items:
-		item.global_position = Vector2(x, hands.get_center().y - item.size.y / 2.0)
-		x += item.size.x + ITEM_LAYOUT_GAP
+		var item_size: Vector2 = item.get_global_rect().size
+		item.global_position = Vector2(x, hands.get_center().y - item_size.y / 2.0)
+		x += item_size.x + ITEM_LAYOUT_GAP
 
 
 func _clear_items() -> void:

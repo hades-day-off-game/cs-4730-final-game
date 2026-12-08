@@ -3,6 +3,7 @@ extends TextureRect
 
 const SILHOUETTE_COLOR: Color = Color.BLACK
 const FULL_COLOR: Color = Color.WHITE
+const PIXEL_SCALE: float = 2.0
 
 var data: EntrantData
 
@@ -12,7 +13,7 @@ func setup(entrant: EntrantData, fallback: Texture2D) -> void:
 	texture = entrant.sprite if entrant.sprite else fallback
 	assert(texture, "%s has no sprite and no fallback was given" % entrant.display_name)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	size = texture.get_size()
+	size = texture.get_size() * PIXEL_SCALE
 	pivot_offset = Vector2(size.x / 2.0, size.y)
 	modulate = SILHOUETTE_COLOR
 

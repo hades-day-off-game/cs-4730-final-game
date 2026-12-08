@@ -13,10 +13,11 @@
 [ext_resource type="Resource" uid="uid://b4a6rnmaileey" path="res://assets/resources/cutscenes/cutscene_3.tres" id="9_ai1qu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bj5vn"]
+font_size = 32
 
 [node name="StoryMode" type="Node" unique_id=94218317]
 script = ExtResource("1_gj8dc")
-days = Array[ExtResource("2_bj5vn")]([ExtResource("3_x13u0"), ExtResource("4_27ep6"), ExtResource("5_8fno3")])
+days = Array[ExtResource("2_bj5vn")]([ExtResource("5_8fno3"), ExtResource("3_x13u0"), ExtResource("4_27ep6")])
 cutscenes = Array[ExtResource("5_cdata")]([ExtResource("6_cut1"), ExtResource("8_cut2"), ExtResource("9_ai1qu")])
 
 [node name="Office" parent="." unique_id=458668919 instance=ExtResource("1_6niow")]
@@ -48,7 +49,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -75.0
+offset_top = -150.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "[Missing cutscene text]"
