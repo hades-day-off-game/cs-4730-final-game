@@ -15,7 +15,7 @@ Hecate: Once you have your answer, pick up a piece of red wax and drop it onto t
 => END
 
 ~ hecate_2
-Hecate: Not to bad right? Here's the next set. If you ever need more space to work, use W and S or MOUSE WHEEL UP and MOUSE WHEEL DOWN to have more desk space.
+Hecate: Not too bad right? Here's the next set. If you ever need more space to work, use W and S or MOUSE WHEEL UP and MOUSE WHEEL DOWN to have more desk space.
 do give_items()
 => END
 
