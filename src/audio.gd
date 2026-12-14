@@ -31,6 +31,7 @@ func play(sound_id: StringName) -> void:
 		return
 	var player: AudioStreamPlayer = _get_free_player()
 	player.stream = stream
+	player.volume_db = -15.0 if sound_id == &"rulebook_drop" else 0.0 ## make book drop quieter
 	player.play()
 
 

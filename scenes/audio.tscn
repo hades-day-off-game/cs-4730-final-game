@@ -1,8 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dad8bpt6ys7q"]
 
-[ext_resource type="Script" path="res://src/audio.gd" id="1_audio"]
-[ext_resource type="Resource" path="res://assets/audio/sound_library.tres" id="2_library"]
+[ext_resource type="Script" uid="uid://d1pc2y23bwbaw" path="res://src/audio.gd" id="1_audio"]
+[ext_resource type="Resource" uid="uid://b1j3uyjt3sj1" path="res://assets/audio/sound_library.tres" id="2_library"]
+[ext_resource type="AudioStream" uid="uid://bml11dne3ebk8" path="res://assets/audio/music/lost-in-the-meadows.ogg" id="3_f5a2e"]
 
 [node name="Audio" type="Node" unique_id=1460283917]
 script = ExtResource("1_audio")
 library = ExtResource("2_library")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1027729859]
+stream = ExtResource("3_f5a2e")
+volume_db = -5.0
+autoplay = true

@@ -38,7 +38,7 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://add
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://assets/resources/days/day_1/scene_6/scene_6_dialogue.dialogue")
+locale/translations_pot_files=PackedStringArray("res://assets/resources/days/day_1/scene_6/scene_6_dialogue.dialogue", "res://assets/resources/days/day_1/scene_1_opening_narration/scene_1_opening_narration_dialogue.dialogue", "res://assets/resources/days/day_1/scene_2_meeting_hecate/scene_2_meeting_hecate_dialogue.dialogue", "res://assets/resources/days/day_1/scene_3_courtyard_tutorial/scene_3_courtyard_tutorial.dialogue", "res://assets/resources/days/day_1/scene_4_entry_game/scene_4_entry_game_dialogue.dialogue", "res://assets/resources/days/day_1/scene_5/scene_5_dialogue.dialogue", "res://assets/resources/dialogue/entrants/default_entrant.dialogue", "res://assets/resources/dialogue/entrants/elina.dialogue", "res://assets/resources/dialogue/entrants/nikki.dialogue", "res://assets/resources/visual_novel/example.dialogue")
 
 [physics]
 
