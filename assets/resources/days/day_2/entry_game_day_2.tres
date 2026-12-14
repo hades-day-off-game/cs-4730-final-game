@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d02d2agl0wfg6" path="res://src/data/entrant_data.gd" id="1_entrant"]
 [ext_resource type="Script" uid="uid://bxrq24foujica" path="res://src/data/intake_item_data.gd" id="2_item"]
-[ext_resource type="Resource" uid="uid://5rj645at04fo" path="res://assets/resources/dialogue/entrants/default_entrant.dialogue" id="3_7mpox"]
+[ext_resource type="Resource" uid="uid://5rj645at04fo" path="res://assets/resources/dialogue/entrants/default_entrant.dialogue" id="3_cc5ti"]
 [ext_resource type="Script" uid="uid://uduopcojfx2t" path="res://src/data/coin_data.gd" id="3_coin"]
 [ext_resource type="Script" uid="uid://dmkoue62l8bhb" path="res://src/data/entry_intake_form_data.gd" id="4_permit"]
 [ext_resource type="Texture2D" uid="uid://dj0bhv54stfqs" path="res://assets/textures/characters/entrants/nymph1.png" id="5_nymph1"]

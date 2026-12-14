@@ -21,6 +21,7 @@ DialogueManager="*uid://c3rodes2l3gxb"
 GameManager="*uid://cgfrlhpet00t6"
 ScreenWipe="*res://scenes/screen_wipe.tscn"
 Audio="*res://scenes/audio.tscn"
+ControllerPointer="*res://src/controller_pointer.gd"
 
 [display]
 

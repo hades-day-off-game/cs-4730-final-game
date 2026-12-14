@@ -46,7 +46,7 @@ static func find_at(tree: SceneTree, global_point: Vector2) -> WaxBlob:
 
 
 func start_drag() -> void:
-	global_position = get_global_mouse_position() - size / 2.0
+	global_position = ControllerPointer.global_position(self) - size / 2.0
 	_start_drag()
 
 
@@ -114,7 +114,7 @@ func _fall_step(delta: float) -> void:
 func _is_over_wax_source() -> bool:
 	if not is_instance_valid(wax_source) or not wax_source.is_visible_in_tree():
 		return false
-	return wax_source.get_global_rect().has_point(get_global_mouse_position())
+	return wax_source.get_global_rect().has_point(ControllerPointer.global_position(self))
 
 
 func _find_intake_item_below() -> IntakeItem:

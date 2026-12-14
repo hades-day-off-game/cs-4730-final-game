@@ -67,7 +67,7 @@ func _show_page_named(page_name: StringName) -> void:
 func _start_drag() -> void:
 	if _return_tween:
 		_return_tween.kill()
-	_press_position = get_global_mouse_position()
+	_press_position = ControllerPointer.global_position(self)
 	super()
 
 
@@ -89,7 +89,7 @@ func _play_drop_sound() -> void:
 
 
 func _is_click() -> bool:
-	return get_global_mouse_position().distance_to(_press_position) <= CLICK_DISTANCE
+	return ControllerPointer.global_position(self).distance_to(_press_position) <= CLICK_DISTANCE
 
 
 func _click_page() -> void:
@@ -100,12 +100,12 @@ func _click_page() -> void:
 
 
 func _navigate_from_click() -> void:
-	var mouse: Vector2 = get_global_mouse_position()
+	var mouse: Vector2 = ControllerPointer.global_position(self)
 	for link: Control in _pages[_page_index].find_children("*", "Control", true, false):
 		if link.has_meta(LINK_META) and link.get_global_rect().has_point(mouse):
 			_show_page_named(StringName(link.get_meta(LINK_META)))
 			return
-	var point: Vector2 = get_local_mouse_position()
+	var point: Vector2 = ControllerPointer.local_position(self)
 	if Rect2(Vector2(0.0, size.y - CORNER_SIZE.y), CORNER_SIZE).has_point(point):
 		_show_page(_page_index - 1)
 	elif Rect2(size - CORNER_SIZE, CORNER_SIZE).has_point(point):

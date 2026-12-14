@@ -84,7 +84,7 @@ func _gui_input(event: InputEvent) -> void:
 						_press_stamp(stamp)
 					accept_event()
 					return
-			_grab_offset = get_local_mouse_position()
+			_grab_offset = ControllerPointer.local_position(self)
 			state_chart.send_event("grab")
 			if dragging_state.active:
 				_drag_to_mouse()
@@ -198,7 +198,7 @@ func _is_mouse_on_branch() -> bool:
 
 
 func _is_mouse_on(texture_rect: TextureRect) -> bool:
-	return _is_point_on(texture_rect, get_local_mouse_position())
+	return _is_point_on(texture_rect, ControllerPointer.local_position(self))
 
 
 func _is_point_on(texture_rect: TextureRect, point: Vector2) -> bool:
@@ -224,7 +224,7 @@ func _get_leaf_parent_rect() -> Rect2:
 
 func _get_parent_mouse_position() -> Vector2:
 	var parent: CanvasItem = get_parent() as CanvasItem
-	return parent.get_local_mouse_position() if parent else get_global_mouse_position()
+	return ControllerPointer.local_position(parent) if parent else ControllerPointer.global_position(self)
 
 
 func _get_visible_rect() -> Rect2:
