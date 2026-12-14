@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="VisualNovelData" format=3 uid="uid://dvopjm1cqomm7"]
+
+[ext_resource type="Script" uid="uid://dp62c3t34b81c" path="res://src/data/visual_novel_data.gd" id="1_gkxqg"]
+[ext_resource type="Texture2D" uid="uid://cm1jfuxu6qmlr" path="res://assets/textures/hallway.png" id="1_s7v0m"]
+[ext_resource type="Texture2D" uid="uid://ehjs47ux4mq4" path="res://assets/textures/characters/zeussoldier.png" id="2_c22bh"]
+[ext_resource type="Resource" uid="uid://jyb40l06dqxq" path="res://assets/resources/days/day_1/scene_6/scene_6_dialogue.dialogue" id="3_5apo3"]
+
+[resource]
+script = ExtResource("1_gkxqg")
+background = ExtResource("1_s7v0m")
+character = ExtResource("2_c22bh")
+dialogue = ExtResource("3_5apo3")
+metadata/_custom_type_script = "uid://dp62c3t34b81c"

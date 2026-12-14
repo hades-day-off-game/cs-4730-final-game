@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://jyb40l06dqxq"
+path="res://.godot/imported/scene_6_dialogue.dialogue-2c1c014fee9cbdd26514c3c2009eb2c1.tres"
+
+[deps]
+
+source_file="res://assets/resources/days/day_1/scene_6/scene_6_dialogue.dialogue"
+dest_files=["res://.godot/imported/scene_6_dialogue.dialogue-2c1c014fee9cbdd26514c3c2009eb2c1.tres"]
+
+[params]
+
+defaults=true

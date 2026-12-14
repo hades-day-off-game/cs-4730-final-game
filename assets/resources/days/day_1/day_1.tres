@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cw0okv1j23pdt" path="res://src/data/day_data.gd" id="3_e7atw"]
 [ext_resource type="Resource" uid="uid://im65ho2amp5o" path="res://assets/resources/days/day_1/scene_3_courtyard_tutorial/scene_3_courtyar_tutorial_vn.tres" id="4_02foh"]
 [ext_resource type="Resource" uid="uid://w1sdryeocfqj" path="res://assets/resources/days/day_1/scene_4_entry_game/entry_game_day_1.tres" id="5_02foh"]
-[ext_resource type="Resource" path="res://assets/resources/days/day_1/scene_5/scene_5_vn.tres" id="6_scene5"]
+[ext_resource type="Resource" uid="uid://mayyim1cafx1" path="res://assets/resources/days/day_1/scene_5/scene_5_vn.tres" id="6_scene5"]
 
 [resource]
 script = ExtResource("3_e7atw")
