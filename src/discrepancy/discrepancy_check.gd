@@ -55,7 +55,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var key_event: InputEventKey = event as InputEventKey
 	if key_event and key_event.pressed and not key_event.echo and key_event.keycode == toggle_key:
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if ControllerPointer.primary_held or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			return
 		_set_active(not is_active)
 		get_viewport().set_input_as_handled()
@@ -162,7 +162,7 @@ func _find_clue_at(point: Vector2) -> Clue:
 
 func _get_canvas_mouse_position() -> Vector2:
 	var viewport: Viewport = get_viewport()
-	return viewport.get_canvas_transform().affine_inverse() * viewport.get_mouse_position()
+	return viewport.get_canvas_transform().affine_inverse() * ControllerPointer.viewport_position(viewport)
 
 
 func _contains(control: Control, point: Vector2) -> bool:

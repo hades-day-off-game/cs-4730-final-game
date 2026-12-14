@@ -19,6 +19,7 @@ var _is_finished: bool = false
 
 
 func _ready() -> void:
+	add_to_group(&"controller_story_dialogue")
 	var current: VisualNovelData = GameManager.get_current_visual_novel()
 	_data = current if current else fallback_data
 	dialogue_box.hide()

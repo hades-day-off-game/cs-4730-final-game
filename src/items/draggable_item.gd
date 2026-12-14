@@ -53,7 +53,7 @@ func _gui_input(event: InputEvent) -> void:
 func _start_drag() -> void:
 	_stop_falling()
 	move_to_front()
-	grab_uv = get_local_mouse_position() / size
+	grab_uv = ControllerPointer.local_position(self) / size
 	is_dragging = true
 	set_process(true)
 	_drag_to(_get_drag_point())
@@ -74,7 +74,7 @@ func _get_position_bounds() -> Rect2:
 
 func _get_drag_point() -> Vector2:
 	var bounds: Rect2 = GameManager.desk_bounds
-	return get_global_mouse_position().clamp(bounds.position, bounds.end)
+	return ControllerPointer.global_position(self).clamp(bounds.position, bounds.end)
 
 
 func _stop_drag() -> void:
