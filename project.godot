@@ -10,23 +10,35 @@ config_version=5
 
 [application]
 
-config/name="CS 4730 Final Game"
-run/main_scene="uid://dxsjf4wuvcim3"
+config/name="Hades' Day Off"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+DialogueManager="*uid://c3rodes2l3gxb"
+GameManager="*uid://cgfrlhpet00t6"
+ScreenWipe="*res://scenes/screen_wipe.tscn"
+Audio="*res://scenes/audio.tscn"
 
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=3
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
-[gui]
+[editor_plugins]
 
-theme/custom="res://assets/theme.tres"
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_state_charts/plugin.cfg")
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://assets/resources/dialogue/entrants/default_entrant.dialogue", "res://assets/resources/dialogue/entrants/elina.dialogue", "res://assets/resources/dialogue/entrants/nikki.dialogue", "res://assets/resources/days/day_1/scene_1_opening_narration/scene_1_opening_narration_dialogue.dialogue", "res://assets/resources/days/day_1/scene_2_meeting_hecate/scene_2_meeting_hecate_dialogue.dialogue", "res://assets/resources/days/day_1/scene_3_courtyard_tutorial/scene_3_courtyard_tutorial.dialogue", "res://assets/resources/visual_novel/example.dialogue", "res://assets/resources/days/day_1/scene_4_entry_game/scene_4_entry_game_dialogue.dialogue", "res://assets/resources/days/day_1/scene_5/scene_5_dialogue.dialogue", "res://untitled.dialogue")
 
 [physics]
 
@@ -36,4 +48,4 @@ theme/custom="res://assets/theme.tres"
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-2d/snap/snap_2d_transforms_to_pixel=true
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

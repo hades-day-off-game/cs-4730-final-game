@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3 uid="uid://dfoxl64run43n"]
+
+[ext_resource type="Texture2D" uid="uid://dwx5yh3fuvpk7" path="res://assets/textures/filled_speechbubble.png" id="1_bubble"]
+[ext_resource type="FontFile" uid="uid://u5gsrnwitncm" path="res://assets/fonts/m3x6.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bubble"]
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 7.0
+texture = ExtResource("1_bubble")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 7.0
+
+[resource]
+default_font = ExtResource("2_font")
+default_font_size = 16
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_bubble")
+RichTextLabel/colors/default_color = Color(0.09019608, 0.21568628, 0.28235295, 1)

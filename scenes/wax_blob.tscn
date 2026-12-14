@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/items/wax_blob.gd" id="1_wax"]
+[ext_resource type="Texture2D" uid="uid://fjg5sdnwbr66" path="res://assets/textures/wip_notstamped1.png" id="2_wax"]
+
+[node name="WaxBlob" type="Control" unique_id=1873304521]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 37.0
+offset_bottom = 35.0
+script = ExtResource("1_wax")
+drop_sound = &"wax_drop"
+
+[node name="Texture" type="TextureRect" parent="." unique_id=904417263]
+layout_mode = 0
+offset_right = 37.0
+offset_bottom = 35.0
+texture = ExtResource("2_wax")

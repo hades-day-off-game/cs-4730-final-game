@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://7pb8knhs6txt"
+path="res://.godot/imported/scene_2_meeting_hecate_dialogue.dialogue-56e0564ee9e00b148c76fce31543c377.tres"
+
+[deps]
+
+source_file="res://assets/resources/days/day_1/scene_2_meeting_hecate/scene_2_meeting_hecate_dialogue.dialogue"
+dest_files=["res://.godot/imported/scene_2_meeting_hecate_dialogue.dialogue-56e0564ee9e00b148c76fce31543c377.tres"]
+
+[params]
+
+defaults=true

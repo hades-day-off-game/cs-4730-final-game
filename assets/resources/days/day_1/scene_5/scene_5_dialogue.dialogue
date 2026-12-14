@@ -1,0 +1,12 @@
+~ start
+A loud crash, a deafening roar, and a monster so enormous burst through the Palace of Hades, rising up and piercing the very ceiling of the Underworld.
+Typhon, the Father of All Monsters emerged from Tartarus and attacked Olympus.
+The battle that ensued between Typhon and the King of all Gods, Zeus scorched the surface and rumbled the very foundations of the Underworld.
+do Audio.play("lightning_crash")
+do show_background("zeus_fighting_typhon")
+Eventually, Zeus gained the upper hand and struck down the horrendous beast.
+In the wake of their battle, Hades was found terribly injured and newly created fissures from the fight lead directly to the Underworld.
+The living delved into the Underworld and pillaged its treasures while the dead returned to the surface and wrecked havoc.
+In order to quell the chaos, Zeus declared until his brother recovered, he would rule the Underworld alongside Persephone until balance is restored.
+The following day, Zeus sent his armies into the Underworld and declared all Shades must be documented. Shades who fail to present the proper information are sentenced to wander for 100 years.
+=> END

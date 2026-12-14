@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://cokrsxc5exs6u"]
+
+[ext_resource type="Script" uid="uid://daufv0q8j84s1" path="res://src/items/underworld_petition.gd" id="1_petit"]
+[ext_resource type="Texture2D" uid="uid://ryjjtspbprc1" path="res://assets/textures/intake_items/entry_permit/wip_entry_permit_2.png" id="2_2nuow"]
+[ext_resource type="FontFile" uid="uid://b3cgrb2fcnbiy" path="res://assets/fonts/Dico.ttf" id="3_5xjnk"]
+[ext_resource type="FontFile" uid="uid://u5gsrnwitncm" path="res://assets/fonts/m3x6.ttf" id="4_h4jlq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uixtb"]
+line_spacing = 0.0
+font = ExtResource("3_5xjnk")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yl2uj"]
+line_spacing = -3.0
+font = ExtResource("4_h4jlq")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3a0sf"]
+font = ExtResource("4_h4jlq")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tkhjw"]
+font = ExtResource("4_h4jlq")
+font_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fh4ii"]
+font = ExtResource("4_h4jlq")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="UnderworldPetition" type="Control" unique_id=1898055505]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_petit")
+drop_sound = &"document_drop"
+present_sound = &"document_present"
+
+[node name="SmallTexture" type="TextureRect" parent="." unique_id=1367987638]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DeskTexture" type="TextureRect" parent="." unique_id=1009594126]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 201.0
+texture = ExtResource("2_2nuow")
+
+[node name="DocumentTitle" type="Label" parent="DeskTexture" unique_id=1685275686]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 132.0
+offset_bottom = 42.0
+text = "UNDERWORLD
+Petition"
+label_settings = SubResource("LabelSettings_uixtb")
+horizontal_alignment = 1
+
+[node name="ExpirationField" type="Label" parent="DeskTexture" unique_id=2145412243]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 42.0
+offset_right = 96.0
+offset_bottom = 55.0
+text = "Exp."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="ExpirationDate" type="Label" parent="DeskTexture/ExpirationField" unique_id=619987749]
+layout_mode = 0
+offset_left = 17.0
+offset_right = 59.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_3a0sf")
+metadata/clue_field = &"expiration_date"
+
+[node name="PetitionTitleField" type="Label" parent="DeskTexture" unique_id=419332964]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 70.0
+offset_right = 28.0
+offset_bottom = 83.0
+text = "Title"
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="PetitionTitle" type="Label" parent="DeskTexture/PetitionTitleField" unique_id=47179375]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 130.0
+offset_bottom = 13.0
+text = "[Untitled]"
+label_settings = SubResource("LabelSettings_tkhjw")
+horizontal_alignment = 1
+metadata/clue_field = &"petition_title"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/PetitionTitleField" unique_id=1867422364]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 109, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="PetitionerField" type="Label" parent="DeskTexture" unique_id=119074036]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 84.0
+offset_right = 28.0
+offset_bottom = 97.0
+text = "By"
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="PetitionerName" type="Label" parent="DeskTexture/PetitionerField" unique_id=1296883591]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 130.0
+offset_bottom = 13.0
+text = "[Unnamed]"
+label_settings = SubResource("LabelSettings_tkhjw")
+horizontal_alignment = 1
+metadata/clue_field = &"petitioner_name"
+metadata/clue_group = &"name"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/PetitionerField" unique_id=1746092456]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 109, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="Lines" type="Line2D" parent="DeskTexture" unique_id=1312871019]
+position = Vector2(10, 112)
+points = PackedVector2Array(0, 0, 36, 0)
+width = 5.0
+default_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[node name="Lines2" type="Line2D" parent="DeskTexture" unique_id=368305599]
+position = Vector2(10, 112)
+points = PackedVector2Array(40, 0, 129, 0)
+width = 5.0
+default_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[node name="Lines3" type="Line2D" parent="DeskTexture" unique_id=1029016696]
+position = Vector2(10, 121)
+points = PackedVector2Array(88, 0, 129, 0)
+width = 5.0
+default_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[node name="Lines5" type="Line2D" parent="DeskTexture" unique_id=1186044437]
+position = Vector2(10, 121)
+points = PackedVector2Array(0, 0, 85, 0)
+width = 5.0
+default_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[node name="Lines4" type="Line2D" parent="DeskTexture" unique_id=210087220]
+position = Vector2(10, 139)
+points = PackedVector2Array(0, 0, 129, 0)
+width = 5.0
+default_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[node name="Lines6" type="Line2D" parent="DeskTexture" unique_id=1696564341]
+position = Vector2(10, 130)
+points = PackedVector2Array(0, 0, 129, 0)
+width = 5.0
+default_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[node name="EditionField" type="Label" parent="DeskTexture" unique_id=1440501334]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 180.0
+offset_right = 28.0
+offset_bottom = 193.0
+text = "Ed."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="Edition" type="Label" parent="DeskTexture/EditionField" unique_id=414093988]
+layout_mode = 0
+offset_left = 13.0
+offset_right = 55.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_fh4ii")
+metadata/clue_field = &"edition"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="VisualNovelData" format=3 uid="uid://p7ercjbq7aaa"]
+
+[ext_resource type="Resource" uid="uid://2d85nmyf458p" path="res://assets/resources/days/day_1/scene_1_opening_narration/scene_1_opening_narration_dialogue.dialogue" id="1_gie53"]
+[ext_resource type="Texture2D" uid="uid://cm1jfuxu6qmlr" path="res://assets/textures/hallway.png" id="1_hqutx"]
+[ext_resource type="Script" uid="uid://dp62c3t34b81c" path="res://src/data/visual_novel_data.gd" id="2_hqutx"]
+
+[resource]
+script = ExtResource("2_hqutx")
+backgrounds = Dictionary[String, Texture2D]({
+"hallway": ExtResource("1_hqutx")
+})
+dialogue = ExtResource("1_gie53")
+metadata/_custom_type_script = "uid://dp62c3t34b81c"

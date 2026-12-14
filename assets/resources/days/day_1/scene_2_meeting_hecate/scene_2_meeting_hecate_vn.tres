@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VisualNovelData" format=3 uid="uid://lxj443lya1qd"]
+
+[ext_resource type="Resource" uid="uid://7pb8knhs6txt" path="res://assets/resources/days/day_1/scene_2_meeting_hecate/scene_2_meeting_hecate_dialogue.dialogue" id="1_87flo"]
+[ext_resource type="Texture2D" uid="uid://cm1jfuxu6qmlr" path="res://assets/textures/hallway.png" id="1_o0km6"]
+[ext_resource type="Script" uid="uid://dp62c3t34b81c" path="res://src/data/visual_novel_data.gd" id="2_data"]
+[ext_resource type="Texture2D" uid="uid://dghgpyhwhg6jp" path="res://assets/textures/characters/hecate.png" id="3_hecate"]
+
+[resource]
+script = ExtResource("2_data")
+background = ExtResource("1_o0km6")
+characters = Dictionary[String, Texture2D]({
+"hecate": ExtResource("3_hecate")
+})
+dialogue = ExtResource("1_87flo")

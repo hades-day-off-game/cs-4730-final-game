@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bf3gwaaepcqc0"]
+
+[ext_resource type="Script" uid="uid://bf4ni1mu8klb0" path="res://src/items/coin.gd" id="1_11l1o"]
+[ext_resource type="Texture2D" uid="uid://bgw40g133ed6j" path="res://assets/textures/intake_items/coins/small_coin_generic.png" id="2_d14el"]
+[ext_resource type="Texture2D" uid="uid://be2tlkg4s4wkt" path="res://assets/textures/intake_items/coins/good_coin_1.png" id="3_1ikuy"]
+
+[node name="Coin" type="Control" unique_id=739633862]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_11l1o")
+drop_sound = &"coin_drop"
+present_sound = &"coin_present"
+
+[node name="SmallTexture" type="TextureRect" parent="." unique_id=1518742884]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 24.0
+texture = ExtResource("2_d14el")
+
+[node name="DeskTexture" type="TextureRect" parent="." unique_id=1647338337]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("3_1ikuy")

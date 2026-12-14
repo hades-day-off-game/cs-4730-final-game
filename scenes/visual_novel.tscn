@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://b2e86ruakwp5u"]
+
+[ext_resource type="Script" uid="uid://d17xds4uwj5tp" path="res://src/visual_novel.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cnavaeeytgxl0" path="res://assets/themes/visual_novel_theme.tres" id="2_theme"]
+[ext_resource type="Resource" uid="uid://p7ercjbq7aaa" path="res://assets/resources/days/day_1/scene_1_opening_narration/scene_1_opening_narration_vn.tres" id="3_example"]
+[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="4_label"]
+
+[node name="VisualNovel" type="Control" unique_id=1426541219]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+fallback_data = ExtResource("3_example")
+
+[node name="Background" type="TextureRect" parent="." unique_id=443938578]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Character" type="TextureRect" parent="." unique_id=993432480]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DialogueBox" type="Control" parent="." unique_id=277223113]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -78.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DialoguePanel" type="PanelContainer" parent="DialogueBox" unique_id=632085259]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueLabel" parent="DialogueBox/DialoguePanel" unique_id=1955938949 instance=ExtResource("4_label")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+text = "Dialogue..."
+
+[node name="NameBubble" type="PanelContainer" parent="DialogueBox" unique_id=474473018]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 1
+offset_left = -30.0
+offset_top = -64.0
+offset_right = 220.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_type_variation = &"NameBubble"
+
+[node name="NameLabel" type="Label" parent="DialogueBox/NameBubble" unique_id=344540019]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+text = "Name"
+vertical_alignment = 1

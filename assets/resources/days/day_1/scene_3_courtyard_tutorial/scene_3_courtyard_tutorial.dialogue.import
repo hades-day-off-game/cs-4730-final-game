@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://o5oajqhiorbm"
+path="res://.godot/imported/scene_3_courtyard_tutorial.dialogue-ca2451d279b59da592c5de5ca2de9d88.tres"
+
+[deps]
+
+source_file="res://assets/resources/days/day_1/scene_3_courtyard_tutorial/scene_3_courtyard_tutorial.dialogue"
+dest_files=["res://.godot/imported/scene_3_courtyard_tutorial.dialogue-ca2451d279b59da592c5de5ca2de9d88.tres"]
+
+[params]
+
+defaults=true

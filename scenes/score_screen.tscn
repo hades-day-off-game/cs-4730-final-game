@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://dcl8q37yyo1gp"]
+
+[ext_resource type="Script" uid="uid://bmyufv5hmfj2v" path="res://src/score_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://cdv73okcck1pw" path="res://assets/themes/score_screen_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://otma4ongdbyy" path="res://assets/textures/scorescreen.png" id="3_bg"]
+[ext_resource type="FontFile" uid="uid://b3cgrb2fcnbiy" path="res://assets/fonts/Dico.ttf" id="4_bopw0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j7j2c"]
+font = ExtResource("4_bopw0")
+
+[node name="ScoreScreen" type="Control" unique_id=795425564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=423946139]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Frame" type="Control" parent="." unique_id=947876999]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Frame" unique_id=1497871144]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+
+[node name="Content" type="MarginContainer" parent="Frame" unique_id=203694312]
+layout_mode = 0
+offset_left = 170.0
+offset_top = 30.0
+offset_right = 495.0
+offset_bottom = 320.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Frame/Content" unique_id=255555737]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Frame/Content/VBox" unique_id=1863673106]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.7, 0.32, 1)
+theme_override_font_sizes/font_size = 32
+text = "Day 1 Complete"
+label_settings = SubResource("LabelSettings_j7j2c")
+horizontal_alignment = 1
+
+[node name="TitleSpacer" type="Control" parent="Frame/Content/VBox" unique_id=1250797845]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CorrectRow" type="HBoxContainer" parent="Frame/Content/VBox" unique_id=302142728]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CorrectLabel" type="Label" parent="Frame/Content/VBox/CorrectRow" unique_id=885310972]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Correct verdicts x0"
+
+[node name="CorrectValue" type="Label" parent="Frame/Content/VBox/CorrectRow" unique_id=1351527726]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+0"
+horizontal_alignment = 2
+
+[node name="StreakRow" type="HBoxContainer" parent="Frame/Content/VBox" unique_id=224551738]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StreakLabel" type="Label" parent="Frame/Content/VBox/StreakRow" unique_id=1189709946]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Longest streak x0"
+
+[node name="StreakValue" type="Label" parent="Frame/Content/VBox/StreakRow" unique_id=561060838]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+0"
+horizontal_alignment = 2
+
+[node name="MistakesRow" type="HBoxContainer" parent="Frame/Content/VBox" unique_id=180521324]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MistakesLabel" type="Label" parent="Frame/Content/VBox/MistakesRow" unique_id=284570285]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mistakes x0"
+
+[node name="MistakesValue" type="Label" parent="Frame/Content/VBox/MistakesRow" unique_id=1031247021]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-0"
+horizontal_alignment = 2
+
+[node name="TotalSeparator" type="HSeparator" parent="Frame/Content/VBox" unique_id=998017869]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TotalRow" type="HBoxContainer" parent="Frame/Content/VBox" unique_id=250013383]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TotalLabel" type="Label" parent="Frame/Content/VBox/TotalRow" unique_id=616819858]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.7, 0.32, 1)
+text = "Total"
+
+[node name="TotalValue" type="Label" parent="Frame/Content/VBox/TotalRow" unique_id=294804716]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.7, 0.32, 1)
+text = "0"
+horizontal_alignment = 2
+
+[node name="ExitSpacer" type="Control" parent="Frame/Content/VBox" unique_id=1283364967]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ContinueButton" type="Button" parent="Frame/Content/VBox" unique_id=1011648019]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue"
+
+[node name="AllDaysCompleteLabel" type="Label" parent="Frame/Content/VBox" unique_id=226938843]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.7, 0.32, 1)
+text = "All days complete"
+horizontal_alignment = 1

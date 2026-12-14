@@ -1,0 +1,325 @@
+[gd_scene format=3 uid="uid://bg2l1g535dnfs"]
+
+[ext_resource type="Script" uid="uid://c84d2a0h62oq0" path="res://src/underworld_entry_game.gd" id="1_mrxhg"]
+[ext_resource type="Script" uid="uid://2hagholj3b8u" path="res://src/entrant_queue.gd" id="2_1ropm"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="4_sc"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="5_cs"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="6_as"]
+[ext_resource type="Texture2D" uid="uid://dh4ytn0404an1" path="res://assets/textures/persephones_office/persephones_desk.png" id="6_nemic"]
+[ext_resource type="PackedScene" uid="uid://duf3apt0udvx6" path="res://scenes/entry_game_dialogue.tscn" id="6_neydo"]
+[ext_resource type="Script" uid="uid://caxooaygoo2o" path="res://src/desk_camera.gd" id="6_uygai"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="7_tr"]
+[ext_resource type="Resource" uid="uid://5rj645at04fo" path="res://assets/resources/dialogue/entrants/default_entrant.dialogue" id="7_u71lj"]
+[ext_resource type="Script" uid="uid://b1mrmdj50557l" path="res://src/day_clock.gd" id="8_32p5n"]
+[ext_resource type="Script" uid="uid://bco7jcnhmfc4" path="res://src/intake_item_tray.gd" id="8_tray"]
+[ext_resource type="PackedScene" uid="uid://dxvo7ug3in6j6" path="res://scenes/stamp_branch.tscn" id="9_stamp"]
+[ext_resource type="Texture2D" uid="uid://bfbt33v578hbh" path="res://assets/textures/persephones_office/persephone_book_holder.png" id="12_515tc"]
+[ext_resource type="Texture2D" uid="uid://crvsktia7n5yb" path="res://assets/textures/persephones_office/persephones_clock.png" id="14_bkqs0"]
+[ext_resource type="Texture2D" uid="uid://mnevp3hwcb7i" path="res://assets/textures/persephones_office/persephones_clock_progress.png" id="15_77n1e"]
+[ext_resource type="Resource" uid="uid://w1sdryeocfqj" path="res://assets/resources/days/day_1/scene_4_entry_game/entry_game_day_1.tres" id="16_day1"]
+[ext_resource type="FontFile" uid="uid://b3cgrb2fcnbiy" path="res://assets/fonts/Dico.ttf" id="17_515tc"]
+[ext_resource type="Texture2D" uid="uid://daln58d08qj2j" path="res://assets/textures/persephones_office/persephone_book_holder_front.png" id="18_ftns2"]
+[ext_resource type="PackedScene" path="res://scenes/rulebook.tscn" id="20_rulebook"]
+[ext_resource type="PackedScene" path="res://scenes/backgrounds/office_background.tscn" id="21_office_bg"]
+[ext_resource type="Script" uid="uid://b7s6h6t81fab7" path="res://src/input_blocker.gd" id="22_blocker"]
+[ext_resource type="Script" path="res://src/discrepancy/discrepancy_check.gd" id="23_check"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uixtb"]
+font = ExtResource("17_515tc")
+font_color = Color(0, 0.11764706, 0.15294118, 1)
+
+[node name="UnderworldEntryGame" type="Control" unique_id=423159662]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mrxhg")
+fallback_day_data = ExtResource("16_day1")
+
+[node name="Background" type="Node2D" parent="." unique_id=1899658247]
+metadata/_edit_lock_ = true
+
+[node name="DefaultBackground" parent="Background" unique_id=729815285 instance=ExtResource("21_office_bg")]
+metadata/_edit_lock_ = true
+
+[node name="ParallaxEntrantQueue" type="Parallax2D" parent="Background" unique_id=1105780590]
+scroll_scale = Vector2(0.9, 0.9)
+metadata/_edit_lock_ = true
+
+[node name="EntrantQueue" type="Control" parent="Background/ParallaxEntrantQueue" unique_id=786781101]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_1ropm")
+front_position = Vector2(320, 142)
+
+[node name="EntryGameDialogue" parent="." unique_id=1641111610 instance=ExtResource("6_neydo")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 370.0
+offset_right = 570.0
+offset_bottom = 104.0
+dialogue_resource = ExtResource("7_u71lj")
+auto_start = false
+
+[node name="DayClock" type="TextureProgressBar" parent="." unique_id=1198562477]
+layout_mode = 0
+offset_left = 81.0
+offset_right = 187.0
+offset_bottom = 90.0
+max_value = 1.0
+step = 0.01
+fill_mode = 4
+texture_under = ExtResource("14_bkqs0")
+texture_progress = ExtResource("15_77n1e")
+script = ExtResource("8_32p5n")
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="DayClock" unique_id=423899061]
+wait_time = 600.0
+one_shot = true
+
+[node name="BookHolder" type="TextureRect" parent="." unique_id=371663728]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 496.0
+mouse_filter = 0
+texture = ExtResource("12_515tc")
+metadata/_edit_lock_ = true
+
+[node name="DeskTexture" type="TextureRect" parent="." unique_id=415472988]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 530.0
+texture = ExtResource("6_nemic")
+metadata/_edit_lock_ = true
+
+[node name="DeskSurface" type="Control" parent="." unique_id=1384920571]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 142.0
+offset_right = 640.0
+offset_bottom = 530.0
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="CurrentDate" type="Label" parent="." unique_id=1541760754]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 168.0
+offset_right = 596.0
+offset_bottom = 191.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_uixtb")
+
+[node name="IntakeItemTray" type="Control" parent="." unique_id=1288405317]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 270.0
+offset_top = 123.0
+offset_right = 370.0
+offset_bottom = 144.0
+mouse_filter = 2
+script = ExtResource("8_tray")
+lift_min = 2.0
+lift_max = 10.0
+metadata/_edit_lock_ = true
+
+[node name="Rulebook" parent="IntakeItemTray" unique_id=586613384 instance=ExtResource("20_rulebook")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 303.0
+offset_top = -65.0
+offset_right = 361.0
+offset_bottom = -1.0
+
+[node name="LooseItems" type="Control" parent="." unique_id=1402785133]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="DeskCamera" type="Camera2D" parent="." unique_id=1782519571]
+offset = Vector2(320, 180)
+script = ExtResource("6_uygai")
+metadata/_edit_lock_ = true
+
+[node name="StampBranch" parent="DeskCamera" unique_id=1695415687 instance=ExtResource("9_stamp")]
+unique_name_in_owner = true
+offset_left = 596.0
+offset_top = 221.0
+offset_right = 636.0
+offset_bottom = 261.0
+metadata/_edit_lock_ = true
+
+[node name="BookHolderFront" type="TextureRect" parent="." unique_id=1408499854]
+layout_mode = 0
+offset_top = 8.0
+offset_right = 640.0
+offset_bottom = 496.0
+mouse_filter = 2
+texture = ExtResource("18_ftns2")
+metadata/_edit_lock_ = true
+
+[node name="StateChart" type="Node" parent="." unique_id=2002649411]
+unique_name_in_owner = true
+script = ExtResource("4_sc")
+track_in_editor = true
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Desk" type="Node" parent="StateChart" unique_id=1327344099]
+script = ExtResource("5_cs")
+initial_state = NodePath("Waiting")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Waiting" type="Node" parent="StateChart/Desk" unique_id=480378953]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToArriving" type="Node" parent="StateChart/Desk/Waiting" unique_id=1693256856]
+script = ExtResource("7_tr")
+to = NodePath("../../Arriving")
+event = &"next"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Arriving" type="Node" parent="StateChart/Desk" unique_id=1994150269]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToServing" type="Node" parent="StateChart/Desk/Arriving" unique_id=1761456924]
+script = ExtResource("7_tr")
+to = NodePath("../../Serving")
+event = &"arrived"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Serving" type="Node" parent="StateChart/Desk" unique_id=1580789222]
+unique_name_in_owner = true
+script = ExtResource("5_cs")
+initial_state = NodePath("Greeting")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Greeting" type="Node" parent="StateChart/Desk/Serving" unique_id=696618236]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToInspecting" type="Node" parent="StateChart/Desk/Serving/Greeting" unique_id=1534561382]
+script = ExtResource("7_tr")
+to = NodePath("../../Inspecting")
+event = &"greeted"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="VerdictToInspecting" type="Node" parent="StateChart/Desk/Serving/Greeting" unique_id=1739204518]
+script = ExtResource("7_tr")
+to = NodePath("../../Inspecting")
+event = &"verdict"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Inspecting" type="Node" parent="StateChart/Desk/Serving" unique_id=668182746]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToArriving" type="Node" parent="StateChart/Desk/Serving/Inspecting" unique_id=419667313]
+script = ExtResource("7_tr")
+to = NodePath("../../../Arriving")
+event = &"next"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToLeaving" type="Node" parent="StateChart/Desk/Serving/Inspecting" unique_id=1503480122]
+script = ExtResource("7_tr")
+to = NodePath("../../../Leaving")
+event = &"finish"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToQuestioning" type="Node" parent="StateChart/Desk/Serving/Inspecting" unique_id=1520394817]
+script = ExtResource("7_tr")
+to = NodePath("../../Questioning")
+event = &"question"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToGreeting" type="Node" parent="StateChart/Desk/Serving/Inspecting" unique_id=1847362915]
+script = ExtResource("7_tr")
+to = NodePath("../../Greeting")
+event = &"present"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToInterrupted" type="Node" parent="StateChart/Desk/Serving/Inspecting" unique_id=1938274651]
+script = ExtResource("7_tr")
+to = NodePath("../../../Interrupted")
+event = &"interrupt"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Questioning" type="Node" parent="StateChart/Desk/Serving" unique_id=1209847733]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToInspecting" type="Node" parent="StateChart/Desk/Serving/Questioning" unique_id=1416270958]
+script = ExtResource("7_tr")
+to = NodePath("../../Inspecting")
+event = &"answered"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="VerdictToInspecting" type="Node" parent="StateChart/Desk/Serving/Questioning" unique_id=1264870391]
+script = ExtResource("7_tr")
+to = NodePath("../../Inspecting")
+event = &"verdict"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Leaving" type="Node" parent="StateChart/Desk" unique_id=638734966]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToDayOver" type="Node" parent="StateChart/Desk/Leaving" unique_id=867532004]
+script = ExtResource("7_tr")
+to = NodePath("../../DayOver")
+event = &"left"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Interrupted" type="Node" parent="StateChart/Desk" unique_id=1572039846]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToDayOver" type="Node" parent="StateChart/Desk/Interrupted" unique_id=284716395]
+script = ExtResource("7_tr")
+to = NodePath("../../DayOver")
+event = &"finish"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="DayOver" type="Node" parent="StateChart/Desk" unique_id=1101146272]
+unique_name_in_owner = true
+script = ExtResource("6_as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="DiscrepancyCheck" type="Node" parent="." unique_id=1592736480]
+unique_name_in_owner = true
+script = ExtResource("23_check")
+
+[node name="InputBlocker" type="Node" parent="." unique_id=1846203957]
+unique_name_in_owner = true
+script = ExtResource("22_blocker")

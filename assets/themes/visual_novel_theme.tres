@@ -1,0 +1,37 @@
+[gd_resource type="Theme" format=3 uid="uid://cnavaeeytgxl0"]
+
+[ext_resource type="Texture2D" uid="uid://dwx5yh3fuvpk7" path="res://assets/textures/filled_speechbubble.png" id="1_bubble"]
+[ext_resource type="Texture2D" uid="uid://cj4m8oigdqrvb" path="res://assets/textures/character_name_bubble.png" id="2_name"]
+[ext_resource type="FontFile" uid="uid://u5gsrnwitncm" path="res://assets/fonts/m3x6.ttf" id="3_font"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_name"]
+content_margin_left = 56.0
+content_margin_top = 32.0
+content_margin_right = 56.0
+content_margin_bottom = 24.0
+texture = ExtResource("2_name")
+texture_margin_left = 56.0
+texture_margin_top = 32.0
+texture_margin_right = 74.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bubble"]
+content_margin_left = 9.0
+content_margin_top = 8.0
+content_margin_right = 9.0
+content_margin_bottom = 9.0
+texture = ExtResource("1_bubble")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 7.0
+
+[resource]
+default_font = ExtResource("3_font")
+default_font_size = 16
+NameBubble/base_type = &"PanelContainer"
+NameBubble/styles/panel = SubResource("StyleBoxTexture_name")
+NameLabel/base_type = &"Label"
+NameLabel/colors/font_color = Color(0.96, 0.93, 0.85, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_bubble")
+RichTextLabel/colors/default_color = Color(0.09019608, 0.21568628, 0.28235295, 1)

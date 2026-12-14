@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bu8svp3jy1c21"]
+
+[ext_resource type="Theme" uid="uid://dfoxl64run43n" path="res://assets/themes/speech_bubble_theme.tres" id="1_l0jg3"]
+[ext_resource type="Script" uid="uid://epsll4pwopc8" path="res://src/entry_game_speech_bubble.gd" id="2_8n0cx"]
+[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="3_00pvu"]
+
+[node name="SpeechBubble" type="PanelContainer" unique_id=2059172244]
+mouse_filter = 2
+theme = ExtResource("1_l0jg3")
+script = ExtResource("2_8n0cx")
+
+[node name="DialogueLabel" parent="." unique_id=2132427755 instance=ExtResource("3_00pvu")]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "Dialogue..."
+autowrap_mode = 0

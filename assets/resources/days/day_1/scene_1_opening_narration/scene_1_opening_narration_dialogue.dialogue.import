@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://2d85nmyf458p"
+path="res://.godot/imported/scene_1_opening_narration_dialogue.dialogue-f8b5650f08795e99a544679e13226db1.tres"
+
+[deps]
+
+source_file="res://assets/resources/days/day_1/scene_1_opening_narration/scene_1_opening_narration_dialogue.dialogue"
+dest_files=["res://.godot/imported/scene_1_opening_narration_dialogue.dialogue-f8b5650f08795e99a544679e13226db1.tres"]
+
+[params]
+
+defaults=true

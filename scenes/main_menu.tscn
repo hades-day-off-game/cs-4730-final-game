@@ -1,36 +1,85 @@
-[gd_scene format=3 uid="uid://dxsjf4wuvcim3"]
+[gd_scene format=3 uid="uid://ctxmf3oa3c3o4"]
 
-[ext_resource type="Script" uid="uid://dhv1dhtoa6xia" path="res://src/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://cdv73okcck1pw" path="res://assets/themes/score_screen_theme.tres" id="1_wu84c"]
+[ext_resource type="Script" uid="uid://fs0a1sjewu2y" path="res://src/main_menu.gd" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://3ttivv0xot0b" path="res://assets/textures/titlescreen.png" id="3_rtw2f"]
+[ext_resource type="FontFile" uid="uid://b3cgrb2fcnbiy" path="res://assets/fonts/Dico.ttf" id="4_oa1go"]
 
-[node name="MainMenu" type="Control" unique_id=155148805]
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("4_oa1go")
+font_size = 48
+font_color = Color(0.92, 0.7, 0.32, 1)
+
+[node name="Boot" type="Control" unique_id=488355595]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l6cm7")
+theme = ExtResource("1_wu84c")
+script = ExtResource("2_wu84c")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1491207945]
+[node name="Background" type="ColorRect" parent="." unique_id=1794036346]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=136729129]
-layout_mode = 2
+[node name="Frame" type="Control" parent="." unique_id=79891471]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=950087269]
-layout_mode = 2
-text = "HADES' DAY OFF"
+[node name="Background" type="TextureRect" parent="Frame" unique_id=769462994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_rtw2f")
+expand_mode = 1
 
-[node name="StoryButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1143954113]
+[node name="TitleLabel" type="Label" parent="Frame" unique_id=351280092]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 324.0
+offset_bottom = 64.0
+text = "Hades' 
+Day Off"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Menu" type="VBoxContainer" parent="Frame" unique_id=898318189]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 200.0
+offset_right = 112.0
+offset_bottom = 260.0
+theme_override_constants/separation = 6
+
+[node name="StoryButton" type="Button" parent="Frame/Menu" unique_id=481106575]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Story"
 
-[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=170228613]
+[node name="ExitButton" type="Button" parent="Frame/Menu" unique_id=926810198]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Exit
-"
+text = "Exit"

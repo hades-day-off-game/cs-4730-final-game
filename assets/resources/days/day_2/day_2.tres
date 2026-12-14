@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://qky3pb5gip71"]
+
+[ext_resource type="Script" uid="uid://cw0okv1j23pdt" path="res://src/data/day_data.gd" id="1_day"]
+[ext_resource type="Script" uid="uid://sh63yx81v1s2" path="res://src/data/day_scene_data.gd" id="2_scene"]
+[ext_resource type="Resource" uid="uid://fqlvegdjcb18" path="res://assets/resources/days/day_2/entry_game_day_2.tres" id="3_entry"]
+
+[resource]
+script = ExtResource("1_day")
+scenes = Array[ExtResource("2_scene")]([ExtResource("3_entry")])

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c6tb2ll1otp7q"
+path="res://.godot/imported/scene_4_entry_game_dialogue.dialogue-cc0f259869461327b7c6304a82bd1127.tres"
+
+[deps]
+
+source_file="res://assets/resources/days/day_1/scene_4_entry_game/scene_4_entry_game_dialogue.dialogue"
+dest_files=["res://.godot/imported/scene_4_entry_game_dialogue.dialogue-cc0f259869461327b7c6304a82bd1127.tres"]
+
+[params]
+
+defaults=true

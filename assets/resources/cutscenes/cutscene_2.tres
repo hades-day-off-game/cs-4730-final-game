@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="CutsceneData" format=3 uid="uid://c5pj6bvw0cxoc"]
-
-[ext_resource type="Script" uid="uid://dbal4pmxijlmt" path="res://src/data/cutscene_data.gd" id="1_6fx0d"]
-
-[resource]
-script = ExtResource("1_6fx0d")
-lines = Array[String](["The first day is done. ", "\"Only allow those with the correct coin,\" Zeus commanded, \"The coin must have a normal human face looking right\""])
-metadata/_custom_type_script = "uid://dbal4pmxijlmt"

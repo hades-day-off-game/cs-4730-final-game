@@ -1,0 +1,18 @@
+~ start
+Persephone: Welcome to the Underworld
+Entrant: Pardon me... Is this where I get in?
+Persephone:  Entry intake, yes
+Entrant: Oh final-
+Entrant: Lady Persephone?!
+Entrant: Wha-
+Entrant: I-
+Entrant: It's an honor!
+Persephone: I appreciate the courtesy
+Persephone: Your documents, please
+Entrant: Oh! Right, here you go
+do give_items()
+=> END
+
+~ ask_unknown
+Entrant: I'm sorry, I don't follow...
+=> END

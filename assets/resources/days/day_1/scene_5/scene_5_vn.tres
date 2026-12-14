@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="VisualNovelData" format=3 uid="uid://mayyim1cafx1"]
+
+[ext_resource type="Script" uid="uid://dp62c3t34b81c" path="res://src/data/visual_novel_data.gd" id="1_data"]
+[ext_resource type="Resource" uid="uid://r22nquftxqtw" path="res://assets/resources/days/day_1/scene_5/scene_5_dialogue.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://blkvln3ee8k8s" path="res://assets/textures/zeusfightingtyphon.png" id="3_zeus"]
+
+[resource]
+script = ExtResource("1_data")
+backgrounds = Dictionary[String, Texture2D]({
+"zeus_fighting_typhon": ExtResource("3_zeus")
+})
+dialogue = ExtResource("2_dialogue")

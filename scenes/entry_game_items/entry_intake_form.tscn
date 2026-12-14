@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://ctoo40nm77sts"]
+
+[ext_resource type="Script" uid="uid://b2pqj7votihiy" path="res://src/items/entry_intake_form.gd" id="1_mjie5"]
+[ext_resource type="Texture2D" uid="uid://ryjjtspbprc1" path="res://assets/textures/intake_items/entry_permit/wip_entry_permit_2.png" id="2_2nuow"]
+[ext_resource type="FontFile" uid="uid://b3cgrb2fcnbiy" path="res://assets/fonts/Dico.ttf" id="3_5xjnk"]
+[ext_resource type="FontFile" uid="uid://u5gsrnwitncm" path="res://assets/fonts/m3x6.ttf" id="4_h4jlq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uixtb"]
+line_spacing = 0.0
+font = ExtResource("3_5xjnk")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_yl2uj"]
+line_spacing = -3.0
+font = ExtResource("4_h4jlq")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3a0sf"]
+font = ExtResource("4_h4jlq")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tkhjw"]
+font = ExtResource("4_h4jlq")
+font_color = Color(0.25882354, 0.11372549, 0.101960786, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fh4ii"]
+font = ExtResource("4_h4jlq")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="EntryIntakeForm" type="Control" unique_id=287222870]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_mjie5")
+drop_sound = &"document_drop"
+present_sound = &"document_present"
+
+[node name="SmallTexture" type="TextureRect" parent="." unique_id=175721553]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DeskTexture" type="TextureRect" parent="." unique_id=1275041980]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 201.0
+texture = ExtResource("2_2nuow")
+
+[node name="DocumentTitle" type="Label" parent="DeskTexture" unique_id=1211913688]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 10.0
+offset_right = 132.0
+offset_bottom = 42.0
+text = "UNDERWORLD
+Entry Form"
+label_settings = SubResource("LabelSettings_uixtb")
+horizontal_alignment = 1
+
+[node name="ExpirationField" type="Label" parent="DeskTexture" unique_id=1715427386]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 42.0
+offset_right = 96.0
+offset_bottom = 55.0
+text = "Exp."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="ExpirationDate" type="Label" parent="DeskTexture/ExpirationField" unique_id=1295308621]
+layout_mode = 0
+offset_left = 17.0
+offset_right = 59.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_3a0sf")
+metadata/clue_field = &"expiration_date"
+
+[node name="NameField" type="Label" parent="DeskTexture" unique_id=1168430129]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 70.0
+offset_right = 28.0
+offset_bottom = 83.0
+text = "Name"
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="EntrantName" type="Label" parent="DeskTexture/NameField" unique_id=659050020]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 130.0
+offset_bottom = 13.0
+text = "[Unnamed]"
+label_settings = SubResource("LabelSettings_tkhjw")
+horizontal_alignment = 1
+metadata/clue_field = &"entrant_name"
+metadata/clue_group = &"name"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/NameField" unique_id=1116164490]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 109, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="DateOfBirthField" type="Label" parent="DeskTexture" unique_id=319186453]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 84.0
+offset_right = 24.0
+offset_bottom = 97.0
+text = "DOB."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="EntrantDateOfBirth" type="Label" parent="DeskTexture/DateOfBirthField" unique_id=2118274067]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 63.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_tkhjw")
+metadata/clue_field = &"entrant_date_of_birth"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/DateOfBirthField" unique_id=1141877830]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 41, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="DateOfDeathField" type="Label" parent="DeskTexture" unique_id=722334839]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 84.0
+offset_right = 92.0
+offset_bottom = 97.0
+text = "DOD."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="EntrantDateOfDeath" type="Label" parent="DeskTexture/DateOfDeathField" unique_id=605773791]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 63.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_tkhjw")
+metadata/clue_field = &"entrant_date_of_death"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/DateOfDeathField" unique_id=481381942]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 41, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="RegionField" type="Label" parent="DeskTexture" unique_id=1443447363]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 97.0
+offset_right = 24.0
+offset_bottom = 110.0
+text = "Reg."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="EntrantRegion" type="Label" parent="DeskTexture/RegionField" unique_id=532021067]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 62.0
+offset_bottom = 13.0
+text = "[Region]"
+label_settings = SubResource("LabelSettings_tkhjw")
+metadata/clue_field = &"entrant_region"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/RegionField" unique_id=173869250]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 41, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="CityField" type="Label" parent="DeskTexture" unique_id=1625175176]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 97.0
+offset_right = 92.0
+offset_bottom = 110.0
+text = "City"
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="EntrantCity" type="Label" parent="DeskTexture/CityField" unique_id=297411893]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 62.0
+offset_bottom = 13.0
+text = "[City]"
+label_settings = SubResource("LabelSettings_tkhjw")
+metadata/clue_field = &"entrant_city"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/CityField" unique_id=1988790574]
+position = Vector2(21, 12.5)
+points = PackedVector2Array(0, 0, 41, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="EnterByDateField" type="Label" parent="DeskTexture" unique_id=259182312]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 110.0
+offset_right = 43.0
+offset_bottom = 123.0
+text = "Enter by"
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="EnterByDate" type="Label" parent="DeskTexture/EnterByDateField" unique_id=575260500]
+layout_mode = 0
+offset_left = 36.0
+offset_right = 130.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_tkhjw")
+horizontal_alignment = 1
+metadata/clue_field = &"enter_by_date"
+
+[node name="Line2D" type="Line2D" parent="DeskTexture/EnterByDateField" unique_id=723811192]
+position = Vector2(35.990765, 12)
+scale = Vector2(0.99076325, 1)
+points = PackedVector2Array(0, 0, 94.895, 0)
+width = 1.0
+default_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="EditionField" type="Label" parent="DeskTexture" unique_id=1992501446]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 180.0
+offset_right = 28.0
+offset_bottom = 193.0
+text = "Ed."
+label_settings = SubResource("LabelSettings_yl2uj")
+
+[node name="Edition" type="Label" parent="DeskTexture/EditionField" unique_id=701674719]
+layout_mode = 0
+offset_left = 13.0
+offset_right = 55.0
+offset_bottom = 13.0
+text = "[31.12.2000]"
+label_settings = SubResource("LabelSettings_fh4ii")
+metadata/clue_field = &"edition"

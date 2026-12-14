@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Date" format=3 uid="uid://dukgpsqhd4a7u"]
+
+[ext_resource type="Script" uid="uid://dbeuf6mtbtnp3" path="res://src/data/date.gd" id="1_wqx7m"]
+
+[resource]
+script = ExtResource("1_wqx7m")
+day = 14
+month = 12
+year = 1026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"

@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://dxvo7ug3in6j6"]
+
+[ext_resource type="Script" uid="uid://dk001vasmgf5u" path="res://src/stamp_branch.gd" id="1_stamp"]
+[ext_resource type="Texture2D" uid="uid://boigcn3gmd5t1" path="res://assets/textures/wip_stamp.png" id="2_stamp"]
+[ext_resource type="Texture2D" uid="uid://cceomkqlxy1gt" path="res://assets/textures/wip_stamp_branch.png" id="3_branch"]
+[ext_resource type="FontFile" uid="uid://u5gsrnwitncm" path="res://assets/fonts/m3x6.ttf" id="3_nboiu"]
+[ext_resource type="Texture2D" uid="uid://fjg5sdnwbr66" path="res://assets/textures/wip_notstamped1.png" id="4_wax"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="as"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="cs"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="sc"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="tr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uixtb"]
+font = ExtResource("3_nboiu")
+font_color = Color(0.2901961, 0.101960786, 0.09019608, 1)
+
+[node name="StampBranch" type="Control" unique_id=1695415687]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_stamp")
+
+[node name="ApproveStamp" type="Control" parent="." unique_id=396026902]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Shadow" type="TextureRect" parent="ApproveStamp" unique_id=636697496]
+modulate = Color(0, 0, 0, 0.26666668)
+layout_mode = 0
+offset_left = 134.0
+offset_top = 91.0
+offset_right = 174.0
+offset_bottom = 131.0
+texture = ExtResource("4_wax")
+
+[node name="Stamp" type="TextureRect" parent="ApproveStamp" unique_id=1541464109]
+layout_mode = 0
+offset_left = 128.0
+offset_top = -18.0
+offset_right = 180.0
+offset_bottom = 102.0
+texture = ExtResource("2_stamp")
+
+[node name="Label" type="Label" parent="ApproveStamp/Stamp" unique_id=2116363973]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 40.0
+offset_bottom = 19.0
+text = "APPROVE"
+label_settings = SubResource("LabelSettings_uixtb")
+
+[node name="DenyStamp" type="Control" parent="." unique_id=842296342]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Shadow" type="TextureRect" parent="DenyStamp" unique_id=2047882479]
+modulate = Color(0, 0, 0, 0.26666668)
+layout_mode = 0
+offset_left = 194.0
+offset_top = 91.0
+offset_right = 234.0
+offset_bottom = 131.0
+texture = ExtResource("4_wax")
+
+[node name="Stamp" type="TextureRect" parent="DenyStamp" unique_id=627229993]
+layout_mode = 0
+offset_left = 188.0
+offset_top = -18.0
+offset_right = 240.0
+offset_bottom = 102.0
+texture = ExtResource("2_stamp")
+
+[node name="label" type="Label" parent="DenyStamp/Stamp" unique_id=250492765]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 6.0
+offset_right = 47.0
+offset_bottom = 19.0
+text = "DENY"
+label_settings = SubResource("LabelSettings_uixtb")
+
+[node name="Branch" type="TextureRect" parent="." unique_id=456124364]
+layout_mode = 0
+offset_right = 762.0
+offset_bottom = 88.0
+texture = ExtResource("3_branch")
+
+[node name="Wax" type="TextureRect" parent="." unique_id=2388807]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 33.0
+offset_right = 96.0
+offset_bottom = 73.0
+texture = ExtResource("4_wax")
+
+[node name="StateChart" type="Node" parent="." unique_id=1966430546]
+unique_name_in_owner = true
+script = ExtResource("sc")
+track_in_editor = true
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Motion" type="Node" parent="StateChart" unique_id=57766256]
+script = ExtResource("cs")
+initial_state = NodePath("Resting")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Resting" type="Node" parent="StateChart/Motion" unique_id=295910461]
+unique_name_in_owner = true
+script = ExtResource("as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToPeeking" type="Node" parent="StateChart/Motion/Resting" unique_id=68600416]
+script = ExtResource("tr")
+to = NodePath("../../Peeking")
+event = &"near"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToDragging" type="Node" parent="StateChart/Motion/Resting" unique_id=175412718]
+script = ExtResource("tr")
+to = NodePath("../../Dragging")
+event = &"grab"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Peeking" type="Node" parent="StateChart/Motion" unique_id=660720253]
+unique_name_in_owner = true
+script = ExtResource("as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToResting" type="Node" parent="StateChart/Motion/Peeking" unique_id=1690619455]
+script = ExtResource("tr")
+to = NodePath("../../Resting")
+event = &"far"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToDragging" type="Node" parent="StateChart/Motion/Peeking" unique_id=1239392669]
+script = ExtResource("tr")
+to = NodePath("../../Dragging")
+event = &"grab"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToReturning" type="Node" parent="StateChart/Motion/Peeking" unique_id=1727970202]
+script = ExtResource("tr")
+to = NodePath("../../Returning")
+event = &"put_away"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Dragging" type="Node" parent="StateChart/Motion" unique_id=503302059]
+unique_name_in_owner = true
+script = ExtResource("as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToOut" type="Node" parent="StateChart/Motion/Dragging" unique_id=1395294861]
+script = ExtResource("tr")
+to = NodePath("../../Out")
+event = &"drop"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToReturning" type="Node" parent="StateChart/Motion/Dragging" unique_id=2085022128]
+script = ExtResource("tr")
+to = NodePath("../../Returning")
+event = &"put_away"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Out" type="Node" parent="StateChart/Motion" unique_id=630626186]
+unique_name_in_owner = true
+script = ExtResource("as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToOut" type="Node" parent="StateChart/Motion/Out" unique_id=1629796031]
+script = ExtResource("tr")
+to = NodePath("../../Out")
+event = &"touched"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToDragging" type="Node" parent="StateChart/Motion/Out" unique_id=1550052412]
+script = ExtResource("tr")
+to = NodePath("../../Dragging")
+event = &"grab"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToReturning" type="Node" parent="StateChart/Motion/Out" unique_id=1675547078]
+script = ExtResource("tr")
+to = NodePath("../../Returning")
+event = &"put_away"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="AutoReturn" type="Node" parent="StateChart/Motion/Out" unique_id=526890755]
+unique_name_in_owner = true
+script = ExtResource("tr")
+to = NodePath("../../Returning")
+delay_in_seconds = "15.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Returning" type="Node" parent="StateChart/Motion" unique_id=1797171378]
+unique_name_in_owner = true
+script = ExtResource("as")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToResting" type="Node" parent="StateChart/Motion/Returning" unique_id=924899589]
+script = ExtResource("tr")
+to = NodePath("../../Resting")
+event = &"returned"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToDragging" type="Node" parent="StateChart/Motion/Returning" unique_id=2040398952]
+script = ExtResource("tr")
+to = NodePath("../../Dragging")
+event = &"grab"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"

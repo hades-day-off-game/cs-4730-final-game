@@ -1,0 +1,495 @@
+[gd_resource type="Resource" script_class="EntryGameDayData" format=3 uid="uid://fqlvegdjcb18"]
+
+[ext_resource type="Script" uid="uid://d02d2agl0wfg6" path="res://src/data/entrant_data.gd" id="1_entrant"]
+[ext_resource type="Script" uid="uid://bxrq24foujica" path="res://src/data/intake_item_data.gd" id="2_item"]
+[ext_resource type="Resource" uid="uid://5rj645at04fo" path="res://assets/resources/dialogue/entrants/default_entrant.dialogue" id="3_7mpox"]
+[ext_resource type="Script" uid="uid://uduopcojfx2t" path="res://src/data/coin_data.gd" id="3_coin"]
+[ext_resource type="Script" uid="uid://dmkoue62l8bhb" path="res://src/data/entry_intake_form_data.gd" id="4_permit"]
+[ext_resource type="Texture2D" uid="uid://dj0bhv54stfqs" path="res://assets/textures/characters/entrants/nymph1.png" id="5_nymph1"]
+[ext_resource type="Texture2D" uid="uid://bhdnh0n6kivag" path="res://assets/textures/characters/entrants/nymph2.png" id="6_nymph2"]
+[ext_resource type="Texture2D" uid="uid://dg30stpg2uatq" path="res://assets/textures/characters/entrants/human3.png" id="7_human3"]
+[ext_resource type="Texture2D" uid="uid://dc8a76dmtcx0a" path="res://assets/textures/characters/entrants/cyclops.png" id="8_cyclops"]
+[ext_resource type="Script" uid="uid://owc4w7wrauyw" path="res://src/data/entry_game_rules/entry_game_rule.gd" id="9_rule"]
+[ext_resource type="Script" uid="uid://cju3xy8pdg11f" path="res://src/data/entry_game_rules/at_least_one_coin_rule.gd" id="10_coin_rule"]
+[ext_resource type="Script" uid="uid://cxaros3bcjg5j" path="res://src/data/entry_game_rules/permit_not_expired_rule.gd" id="11_permit_rule"]
+[ext_resource type="Script" uid="uid://dyhvhhpg5uo0l" path="res://src/data/entry_game_day_data.gd" id="12_day"]
+[ext_resource type="Script" uid="uid://dbeuf6mtbtnp3" path="res://src/data/date.gd" id="13_date"]
+[ext_resource type="Resource" uid="uid://dukgpsqhd4a7u" path="res://assets/resources/dates/14_12_1026_edition_date.tres" id="14_edition"]
+[ext_resource type="Script" uid="uid://c3pnaiagcf427" path="res://src/data/entry_game_rules/permit_enter_by_date_rule.gd" id="15_enter_by_rule"]
+
+[sub_resource type="Resource" id="Date_current"]
+script = ExtResource("13_date")
+day = 15
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_enter_by"]
+script = ExtResource("13_date")
+day = 20
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_birth_1"]
+script = ExtResource("13_date")
+day = 12
+month = 4
+year = 1958
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_1"]
+script = ExtResource("13_date")
+day = 2
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_1"]
+script = ExtResource("13_date")
+day = 3
+month = 3
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_1"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_1")
+entrant_name = "Kallias"
+entrant_date_of_birth = SubResource("Date_birth_1")
+entrant_date_of_death = SubResource("Date_death_1")
+entrant_region = "Thessaly"
+entrant_city = "Iolcus"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_1"]
+script = ExtResource("3_coin")
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_1"]
+script = ExtResource("1_entrant")
+first_name = "Kallias"
+place_of_origin = "Iolcus"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_1"), SubResource("Coin_1")])
+texture = ExtResource("5_nymph1")
+
+[sub_resource type="Resource" id="Date_birth_2"]
+script = ExtResource("13_date")
+day = 27
+month = 9
+year = 1971
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_2"]
+script = ExtResource("13_date")
+day = 29
+month = 11
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_2"]
+script = ExtResource("13_date")
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_2"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_2")
+entrant_name = "Nikandros"
+entrant_date_of_birth = SubResource("Date_birth_2")
+entrant_date_of_death = SubResource("Date_death_2")
+entrant_region = "Mysia"
+entrant_city = "Teuthrania"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_2"]
+script = ExtResource("3_coin")
+variant = 1
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_2"]
+script = ExtResource("1_entrant")
+first_name = "Nikandros"
+place_of_origin = "Teuthrania"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_2"), SubResource("Coin_2")])
+texture = ExtResource("6_nymph2")
+
+[sub_resource type="Resource" id="Date_birth_3"]
+script = ExtResource("13_date")
+day = 5
+year = 1990
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_3"]
+script = ExtResource("13_date")
+day = 8
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_3"]
+script = ExtResource("13_date")
+day = 18
+month = 6
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_3"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_3")
+entrant_name = "Thaleia"
+entrant_date_of_birth = SubResource("Date_birth_3")
+entrant_date_of_death = SubResource("Date_death_3")
+entrant_region = "Peloponnese"
+entrant_city = "Sparta"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_3"]
+script = ExtResource("3_coin")
+variant = 2
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_3"]
+script = ExtResource("1_entrant")
+first_name = "Thaleia"
+place_of_origin = "Sparta"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_3"), SubResource("Coin_3")])
+texture = ExtResource("7_human3")
+
+[sub_resource type="Resource" id="Date_birth_4"]
+script = ExtResource("13_date")
+day = 19
+month = 7
+year = 1949
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_4"]
+script = ExtResource("13_date")
+day = 4
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_4"]
+script = ExtResource("13_date")
+day = 5
+month = 5
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_4"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_4")
+entrant_name = "Philon"
+entrant_date_of_birth = SubResource("Date_birth_4")
+entrant_date_of_death = SubResource("Date_death_4")
+entrant_region = "Thessaly"
+entrant_city = "Phthia"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="EntrantData_4"]
+script = ExtResource("1_entrant")
+first_name = "Philon"
+place_of_origin = "Phthia"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_4")])
+texture = ExtResource("8_cyclops")
+
+[sub_resource type="Resource" id="Date_enter_by_5"]
+script = ExtResource("13_date")
+day = 12
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_birth_5"]
+script = ExtResource("13_date")
+day = 30
+month = 10
+year = 1983
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_5"]
+script = ExtResource("13_date")
+day = 10
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_5"]
+script = ExtResource("13_date")
+day = 9
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_5"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_5")
+entrant_name = "Lykon"
+entrant_date_of_birth = SubResource("Date_birth_5")
+entrant_date_of_death = SubResource("Date_death_5")
+entrant_region = "Epirus"
+entrant_city = "Dodona"
+enter_by_date = SubResource("Date_enter_by_5")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_5"]
+script = ExtResource("3_coin")
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_5"]
+script = ExtResource("1_entrant")
+first_name = "Lykon"
+place_of_origin = "Dodona"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_5"), SubResource("Coin_5")])
+texture = ExtResource("5_nymph1")
+
+[sub_resource type="Resource" id="Date_birth_6"]
+script = ExtResource("13_date")
+day = 14
+month = 2
+year = 1966
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_6"]
+script = ExtResource("13_date")
+day = 6
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_6"]
+script = ExtResource("13_date")
+day = 27
+month = 4
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_6"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_6")
+entrant_name = "Myrrhine"
+entrant_date_of_birth = SubResource("Date_birth_6")
+entrant_date_of_death = SubResource("Date_death_6")
+entrant_region = "Macedonia"
+entrant_city = "Dion"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_6"]
+script = ExtResource("3_coin")
+variant = 1
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_6"]
+script = ExtResource("1_entrant")
+first_name = "Myrrhine"
+place_of_origin = "Dion"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_6"), SubResource("Coin_6")])
+texture = ExtResource("6_nymph2")
+
+[sub_resource type="Resource" id="Date_birth_7"]
+script = ExtResource("13_date")
+day = 23
+month = 8
+year = 2001
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_7"]
+script = ExtResource("13_date")
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_7"]
+script = ExtResource("13_date")
+day = 14
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_7"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_7")
+entrant_name = "Chloe"
+entrant_date_of_birth = SubResource("Date_birth_7")
+entrant_date_of_death = SubResource("Date_death_7")
+entrant_region = "Peloponnese"
+entrant_city = "Mycenae"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_7"]
+script = ExtResource("3_coin")
+variant = 2
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_7"]
+script = ExtResource("1_entrant")
+first_name = "Chloe"
+place_of_origin = "Mycenae"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_7"), SubResource("Coin_7")])
+texture = ExtResource("7_human3")
+
+[sub_resource type="Resource" id="Date_birth_8"]
+script = ExtResource("13_date")
+day = 8
+month = 6
+year = 1955
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_8"]
+script = ExtResource("13_date")
+day = 11
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_8"]
+script = ExtResource("13_date")
+day = 11
+month = 2
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_8"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_8")
+entrant_name = "Diokles"
+entrant_date_of_birth = SubResource("Date_birth_8")
+entrant_date_of_death = SubResource("Date_death_8")
+entrant_region = "Thrace"
+entrant_city = "Abdera"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_8"]
+script = ExtResource("3_coin")
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_8"]
+script = ExtResource("1_entrant")
+first_name = "Diokles"
+place_of_origin = "Abdera"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_8"), SubResource("Coin_8")])
+texture = ExtResource("8_cyclops")
+
+[sub_resource type="Resource" id="Date_birth_9"]
+script = ExtResource("13_date")
+day = 2
+month = 3
+year = 1978
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_9"]
+script = ExtResource("13_date")
+day = 9
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_9"]
+script = ExtResource("13_date")
+day = 22
+month = 8
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_9"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_9")
+entrant_name = "Ianthe"
+entrant_date_of_birth = SubResource("Date_birth_9")
+entrant_date_of_death = SubResource("Date_death_9")
+entrant_region = "Epirus"
+entrant_city = "Ephyra"
+enter_by_date = SubResource("Date_enter_by")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="EntrantData_9"]
+script = ExtResource("1_entrant")
+first_name = "Ianthe"
+place_of_origin = "Ephyra"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_9")])
+texture = ExtResource("5_nymph1")
+
+[sub_resource type="Resource" id="Date_enter_by_10"]
+script = ExtResource("13_date")
+day = 14
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_birth_10"]
+script = ExtResource("13_date")
+day = 17
+month = 11
+year = 1962
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_death_10"]
+script = ExtResource("13_date")
+day = 12
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Date_expiry_10"]
+script = ExtResource("13_date")
+day = 30
+month = 9
+year = 2027
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Permit_10"]
+script = ExtResource("4_permit")
+expiration_date = SubResource("Date_expiry_10")
+entrant_name = "Xanthippe"
+entrant_date_of_birth = SubResource("Date_birth_10")
+entrant_date_of_death = SubResource("Date_death_10")
+entrant_region = "Lydia"
+entrant_city = "Tantalis"
+enter_by_date = SubResource("Date_enter_by_10")
+edition = ExtResource("14_edition")
+metadata/_custom_type_script = "uid://dmkoue62l8bhb"
+
+[sub_resource type="Resource" id="Coin_10"]
+script = ExtResource("3_coin")
+variant = 1
+metadata/_custom_type_script = "uid://uduopcojfx2t"
+
+[sub_resource type="Resource" id="EntrantData_10"]
+script = ExtResource("1_entrant")
+first_name = "Xanthippe"
+place_of_origin = "Tantalis"
+intake_items_data = Array[ExtResource("2_item")]([SubResource("Permit_10"), SubResource("Coin_10")])
+texture = ExtResource("6_nymph2")
+
+[sub_resource type="Resource" id="AtLeastOneCoinRule_1"]
+script = ExtResource("10_coin_rule")
+metadata/_custom_type_script = "uid://cju3xy8pdg11f"
+
+[sub_resource type="Resource" id="PermitNotExpiredRule_1"]
+script = ExtResource("11_permit_rule")
+
+[sub_resource type="Resource" id="PermitEnterByDateRule_1"]
+script = ExtResource("15_enter_by_rule")
+
+[resource]
+script = ExtResource("12_day")
+current_date = SubResource("Date_current")
+rules = Array[ExtResource("9_rule")]([SubResource("AtLeastOneCoinRule_1"), SubResource("PermitNotExpiredRule_1"), SubResource("PermitEnterByDateRule_1")])
+entrants = Array[ExtResource("1_entrant")]([SubResource("EntrantData_1"), SubResource("EntrantData_2"), SubResource("EntrantData_3"), SubResource("EntrantData_4"), SubResource("EntrantData_5"), SubResource("EntrantData_6"), SubResource("EntrantData_7"), SubResource("EntrantData_8"), SubResource("EntrantData_9"), SubResource("EntrantData_10")])

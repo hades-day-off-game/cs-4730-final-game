@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://brow6c8q48w48"]
+
+[ext_resource type="Texture2D" uid="uid://kqluvfc8o56i" path="res://assets/textures/wip_rulebook_map.png" id="1_stg6a"]
+[ext_resource type="FontFile" uid="uid://u5gsrnwitncm" path="res://assets/fonts/m3x6.ttf" id="2_qontc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nemic"]
+font = ExtResource("2_qontc")
+font_color = Color(0.5372549, 0.41568628, 0.40392157, 1)
+
+[node name="RulebookMap" type="TextureRect" unique_id=666760867]
+offset_right = 241.0
+offset_bottom = 161.0
+texture = ExtResource("1_stg6a")
+
+[node name="Thessaly" type="Label" parent="." unique_id=129321772]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 72.0
+offset_right = 89.0
+offset_bottom = 80.0
+text = "Thessaly"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Peloponnese" type="Label" parent="." unique_id=1015379724]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 122.0
+offset_right = 101.0
+offset_bottom = 135.0
+text = "Peloponnese"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Epirus" type="Label" parent="." unique_id=1586639137]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 49.0
+offset_right = 42.0
+offset_bottom = 62.0
+text = "Epirus"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Macedonia" type="Label" parent="." unique_id=1927793058]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 18.0
+offset_right = 104.0
+offset_bottom = 26.0
+text = "Macedonia"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Thrace" type="Label" parent="." unique_id=523369191]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 17.0
+offset_right = 186.0
+offset_bottom = 25.0
+text = "Thrace"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Mysia" type="Label" parent="." unique_id=1331652559]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 56.0
+offset_right = 219.0
+offset_bottom = 69.0
+text = "Mysia"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Lydia" type="Label" parent="." unique_id=75588858]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 88.0
+offset_right = 227.0
+offset_bottom = 101.0
+text = "Lydia"
+label_settings = SubResource("LabelSettings_nemic")
+
+[node name="Bookmark" type="Control" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 18.0
+offset_bottom = 22.0
+metadata/rulebook_link = "TableOfContents"

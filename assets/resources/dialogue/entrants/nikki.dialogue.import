@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c6126dfj104xp"
+path="res://.godot/imported/nikki.dialogue-2ef0cfb588b5056363e3bc830d14fa1c.tres"
+
+[deps]
+
+source_file="res://assets/resources/dialogue/entrants/nikki.dialogue"
+dest_files=["res://.godot/imported/nikki.dialogue-2ef0cfb588b5056363e3bc830d14fa1c.tres"]
+
+[params]
+
+defaults=true

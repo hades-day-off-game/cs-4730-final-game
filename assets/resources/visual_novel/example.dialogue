@@ -1,0 +1,11 @@
+~ start
+Persephone: Another day at the gates of the Underworld.
+Hades: You seem tired.
+Persephone: Tired? I process a thousand souls before lunch.
+Hades: Then perhaps you deserve a day off.
+=> END
+
+~ second
+The office is quiet before the first soul arrives.
+Persephone: Right. Back to work.
+=> END

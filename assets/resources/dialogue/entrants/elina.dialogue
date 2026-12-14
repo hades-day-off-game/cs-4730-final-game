@@ -1,0 +1,17 @@
+~ start
+Persephone: Welcome to the Underworld
+Entrant: Hi. Here.
+do give_items()
+Persephone: Is that everything?
+Entrant: ...Yes.
+=> END
+
+~ ask_missing_coin
+Persephone: Where is your coin for the ferryman?
+if has_given("coin")
+	Entrant: I already gave it to you!
+else
+	Entrant: Ah... I was hoping you wouldn't notice.
+	Entrant: Fine. Take it.
+	do give_items("coin")
+=> END

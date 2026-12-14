@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="EntryGameDayData" format=3 uid="uid://w1sdryeocfqj"]
+
+[ext_resource type="Script" uid="uid://d02d2agl0wfg6" path="res://src/data/entrant_data.gd" id="1_f4qpg"]
+[ext_resource type="PackedScene" uid="uid://dhljuc0nuorkl" path="res://scenes/backgrounds/garden_background.tscn" id="1_k4wik"]
+[ext_resource type="Resource" uid="uid://5rj645at04fo" path="res://assets/resources/dialogue/entrants/default_entrant.dialogue" id="2_4q4rn"]
+[ext_resource type="Resource" uid="uid://c6tb2ll1otp7q" path="res://assets/resources/days/day_1/scene_4_entry_game/scene_4_entry_game_dialogue.dialogue" id="2_k4wik"]
+[ext_resource type="Script" uid="uid://bxrq24foujica" path="res://src/data/intake_item_data.gd" id="3_k4wik"]
+[ext_resource type="Resource" uid="uid://dukgpsqhd4a7u" path="res://assets/resources/dates/14_12_1026_edition_date.tres" id="4_nvk2h"]
+[ext_resource type="Script" uid="uid://dbeuf6mtbtnp3" path="res://src/data/date.gd" id="5_8mi0o"]
+[ext_resource type="Script" uid="uid://lvb8ogsq8rff" path="res://src/data/underworld_petition_data.gd" id="6_r4o32"]
+[ext_resource type="Texture2D" uid="uid://dghgpyhwhg6jp" path="res://assets/textures/characters/hecate.png" id="7_0oosd"]
+[ext_resource type="Script" uid="uid://owc4w7wrauyw" path="res://src/data/entry_game_rules/entry_game_rule.gd" id="8_uu5rp"]
+[ext_resource type="Script" uid="uid://dyhvhhpg5uo0l" path="res://src/data/entry_game_day_data.gd" id="10_oj4ql"]
+[ext_resource type="Script" uid="uid://k8fepivnxi57" path="res://src/data/entry_game_rules/petition_not_expired_rule.gd" id="11_k4wik"]
+
+[sub_resource type="Resource" id="Resource_515tc"]
+script = ExtResource("5_8mi0o")
+day = 14
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Resource_7jcj8"]
+script = ExtResource("5_8mi0o")
+day = 31
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Resource_geiex"]
+script = ExtResource("6_r4o32")
+expiration_date = SubResource("Resource_7jcj8")
+petition_title = "Add more art around!"
+petitioner_name = "Elina"
+edition = ExtResource("4_nvk2h")
+requires_seal = true
+
+[sub_resource type="Resource" id="EntrantData_1"]
+script = ExtResource("1_f4qpg")
+first_name = "Hecate"
+place_of_origin = "Unerworld"
+intake_items_data = Array[ExtResource("3_k4wik")]([SubResource("Resource_geiex")])
+dialogue = ExtResource("2_k4wik")
+greeting_cue = "hecate_1"
+
+[sub_resource type="Resource" id="Resource_k4wik"]
+script = ExtResource("5_8mi0o")
+day = 14
+month = 12
+year = 1026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Resource_nvk2h"]
+script = ExtResource("5_8mi0o")
+day = 17
+month = 12
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Resource_8mi0o"]
+script = ExtResource("6_r4o32")
+expiration_date = SubResource("Resource_nvk2h")
+petition_title = "Ask Zeus to change the sky!"
+petitioner_name = "Nikki"
+edition = SubResource("Resource_k4wik")
+requires_seal = true
+
+[sub_resource type="Resource" id="Resource_r4o32"]
+script = ExtResource("1_f4qpg")
+first_name = "Hecate"
+place_of_origin = "Unerworld"
+intake_items_data = Array[ExtResource("3_k4wik")]([SubResource("Resource_8mi0o")])
+dialogue = ExtResource("2_k4wik")
+greeting_cue = "hecate_2"
+
+[sub_resource type="Resource" id="Resource_0oosd"]
+script = ExtResource("5_8mi0o")
+day = 14
+month = 12
+year = 1026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Resource_uu5rp"]
+script = ExtResource("5_8mi0o")
+day = 27
+month = 7
+year = 2026
+metadata/_custom_type_script = "uid://dbeuf6mtbtnp3"
+
+[sub_resource type="Resource" id="Resource_loup0"]
+script = ExtResource("6_r4o32")
+expiration_date = SubResource("Resource_uu5rp")
+petition_title = "Give me free money!"
+petitioner_name = "Michael"
+edition = SubResource("Resource_0oosd")
+requires_seal = true
+
+[sub_resource type="Resource" id="Resource_oj4ql"]
+script = ExtResource("1_f4qpg")
+first_name = "Hecate"
+place_of_origin = "Unerworld"
+intake_items_data = Array[ExtResource("3_k4wik")]([SubResource("Resource_loup0")])
+dialogue = ExtResource("2_k4wik")
+greeting_cue = "hecate_3"
+
+[sub_resource type="Resource" id="Resource_eq0py"]
+script = ExtResource("1_f4qpg")
+first_name = "Hecate"
+place_of_origin = "Underworld"
+texture = ExtResource("7_0oosd")
+metadata/_custom_type_script = "uid://d02d2agl0wfg6"
+
+[sub_resource type="Resource" id="Resource_0j45t"]
+script = ExtResource("11_k4wik")
+metadata/_custom_type_script = "uid://k8fepivnxi57"
+
+[resource]
+script = ExtResource("10_oj4ql")
+background = ExtResource("1_k4wik")
+current_date = SubResource("Resource_515tc")
+rules = Array[ExtResource("8_uu5rp")]([SubResource("Resource_0j45t")])
+entrants = Array[ExtResource("1_f4qpg")]([SubResource("EntrantData_1"), SubResource("Resource_r4o32"), SubResource("Resource_oj4ql")])
+presenter = SubResource("Resource_eq0py")
+presenter_position = Vector2(134, -54)
+show_day_clock = false
+ending_dialogue = ExtResource("2_k4wik")
+ending_cue = "interruption"
+show_score_screen = false

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/audio.gd" id="1_audio"]
+[ext_resource type="Resource" path="res://assets/audio/sound_library.tres" id="2_library"]
+
+[node name="Audio" type="Node" unique_id=1460283917]
+script = ExtResource("1_audio")
+library = ExtResource("2_library")

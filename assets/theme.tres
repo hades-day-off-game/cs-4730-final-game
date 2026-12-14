@@ -1,7 +1,0 @@
-[gd_resource type="Theme" format=3 uid="uid://chh4b5jwxx6lx"]
-
-[ext_resource type="FontFile" uid="uid://ctalqh0r7bd3r" path="res://assets/fonts/m3x6.ttf" id="1_font"]
-
-[resource]
-default_font = ExtResource("1_font")
-default_font_size = 32

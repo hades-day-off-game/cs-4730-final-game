@@ -1,0 +1,12 @@
+~ start
+And so Persephone once again made her way through the House of Hades, but this time accompanied by a friend.
+They made their way through the labyrinthine architecture of the palace, moving with elegance, before reaching an opening outside. 
+do show_background("garden")
+do wait(2)
+Persephone: Now that's more like it
+do show_character("hecate")
+Hecate: The pomegranates are growing nicely, My Lady.
+Persephone: And I have you to thank for that. Now shall I conjure us up a table?
+Hecate: I have the documents, wax, and seals all here.
+Persephone: Perfect.
+=> END

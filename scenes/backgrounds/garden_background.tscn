@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dhljuc0nuorkl"]
+
+[ext_resource type="Texture2D" uid="uid://by2xhd5kfw7ay" path="res://assets/textures/gardenpersephone.png" id="1_mtvca"]
+
+[node name="garden_background" type="Node2D" unique_id=1334829169]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=189586448]
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=999542420]
+offset_top = -157.0
+offset_right = 640.0
+offset_bottom = 203.0
+texture = ExtResource("1_mtvca")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VisualNovelData" format=3 uid="uid://im65ho2amp5o"]
+
+[ext_resource type="Texture2D" uid="uid://cm1jfuxu6qmlr" path="res://assets/textures/hallway.png" id="1_i5jfi"]
+[ext_resource type="Texture2D" uid="uid://dghgpyhwhg6jp" path="res://assets/textures/characters/hecate.png" id="1_n4y01"]
+[ext_resource type="Resource" uid="uid://o5oajqhiorbm" path="res://assets/resources/days/day_1/scene_3_courtyard_tutorial/scene_3_courtyard_tutorial.dialogue" id="1_wm243"]
+[ext_resource type="Script" uid="uid://dp62c3t34b81c" path="res://src/data/visual_novel_data.gd" id="2_n4y01"]
+[ext_resource type="Texture2D" uid="uid://by2xhd5kfw7ay" path="res://assets/textures/gardenpersephone.png" id="2_w4m2w"]
+
+[resource]
+script = ExtResource("2_n4y01")
+background = ExtResource("1_i5jfi")
+backgrounds = Dictionary[String, Texture2D]({
+"garden": ExtResource("2_w4m2w")
+})
+characters = Dictionary[String, Texture2D]({
+"hecate": ExtResource("1_n4y01")
+})
+dialogue = ExtResource("1_wm243")

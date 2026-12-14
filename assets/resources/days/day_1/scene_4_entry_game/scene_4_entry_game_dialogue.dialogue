@@ -1,0 +1,36 @@
+~ hecate_1
+do give_items()
+Persephone: So what shall I do first?
+Hecate: I suggest using your MOUSE and LEFT-CLICK to drag that rulebook on your right onto the table.
+do wait(5)
+Hecate: You can also use LEFT-CLICK to navigate the pages and table of contents.
+do wait(5)
+Hecate: Your job is to determine whether a collective set of documents are acceptable by using the rulebook.
+do wait(5)
+Hecate: When you are ready, drag the document I have on me onto the table and inspect it.
+do wait(5)
+Hecate: Then click and drag that leaf on your right to bring out the tools to apply the seal. You can also right click the branch to have it go away.
+do wait(5)
+Hecate: Once you have your answer, pick up a piece of red wax and drop it onto the document, stamp it, and then return ALL items to me.
+=> END
+
+~ hecate_2
+Hecate: Not to bad right? Here's the next set. If you ever need more space to work, use W and S or MOUSE WHEEL UP and MOUSE WHEEL DOWN to have more desk space.
+do give_items()
+=> END
+
+~ hecate_3
+Hecate: This one looks off, but you should double check. Press SPACE to enter check mode and click to fields to identify discrepancies. Try clicking on the date on your desk and the date on the petition.
+do give_items()
+=> END
+
+~ ask_petition_expired
+Persephone: This petition has expired.
+Hecate: Good catch!
+=> END
+
+~ interruption
+Hecate: Good work. Maybe we should head back.
+do! shake_screen()
+Hecate: Woah, what's happening?!
+=> END

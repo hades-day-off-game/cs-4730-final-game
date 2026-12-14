@@ -1,0 +1,7 @@
+~ start
+Few tales are told of Hades, for such stories instill fear and dread to those who dare to listen. This tale, however, is one of change.
+In the cold and dreary depths of the Underworld, Persephone rose from her slumber and looked out of the royal chamber's window. Nothing but a dreary gray expanse covering the whole sky. She turned to her side, noticing the absence of her husband and ruler of the Underworld, Hades.
+Persephone: He must have left for work already. I should get going as well.
+do show_background("hallway")
+Persephone left the royal chambers and walked through the halls of the House of Hades, a place foreign to Olympians yet its architecture had hints of Mount Olympus itself in its columns and archways.
+=> END

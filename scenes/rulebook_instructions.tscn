@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cp6k68byr85lc"]
+
+[ext_resource type="Texture2D" uid="uid://ch5axkl8louhr" path="res://assets/textures/wip_rulebook_blank.png" id="1_texture"]
+[ext_resource type="FontFile" uid="uid://b3cgrb2fcnbiy" path="res://assets/fonts/Dico.ttf" id="2_title_font"]
+[ext_resource type="Script" uid="uid://8577ex1v4yom" path="res://src/items/rulebook_instructions.gd" id="3_script"]
+
+[node name="RulebookInstructions" type="TextureRect" unique_id=1391250244]
+offset_right = 240.0
+offset_bottom = 160.0
+texture = ExtResource("1_texture")
+script = ExtResource("3_script")
+
+[node name="LeftList" type="VBoxContainer" parent="." unique_id=92690652]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 148.0
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="LeftList" unique_id=1725576965]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_title_font")
+text = "Instructions"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RightList" type="VBoxContainer" parent="." unique_id=1372802408]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 16.0
+offset_right = 228.0
+offset_bottom = 148.0
+theme_override_constants/separation = 4
+
+[node name="Bookmark" type="Control" parent="." unique_id=12956359]
+anchors_preset = 0
+offset_left = 210.0
+offset_right = 224.0
+offset_bottom = 22.0
+metadata/rulebook_link = "TableOfContents"

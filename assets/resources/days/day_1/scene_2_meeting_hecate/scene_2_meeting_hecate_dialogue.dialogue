@@ -1,0 +1,13 @@
+~ start
+Persephone made her way to the office of Hades to only find him absent once more. Aside his desk stood a lowly figure and a friend.
+do show_character("hecate")
+Hecate: Good morning, Lady Persephone.
+Persephone: And good morning to you Hecate.
+Persephone: Have you seen Hades? I can't seem to find him.
+Hecate: Lord Hades left for Tartarus much earlier. He said something about an inspection.
+Persephone: That sounds... Concerning.
+Hecate: Yet not unexpected. It is about time for a routine inspection. What is truly ominous is the accruing stacks of paperwork awaitng Lord Hades' inspection.
+Persephone: Hmm. Yes. That does sound tangibly more dreadful. Could I perhaps help?
+Hecate: You may. In accordance to the laws written by Lord Hades, you are vested with the power to sign off on a majority of his paperwork. Would you like to take a seat?
+Persephone: I am afraid I would disrupt whatever system he has going on. How about working somewhere more familiar?
+=> END

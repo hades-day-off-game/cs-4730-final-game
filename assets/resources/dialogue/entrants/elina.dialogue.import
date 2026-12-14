@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b2ygdxvvder0p"
+path="res://.godot/imported/elina.dialogue-61ad0f9b0eb0a821af5bcb5670e8cf9b.tres"
+
+[deps]
+
+source_file="res://assets/resources/dialogue/entrants/elina.dialogue"
+dest_files=["res://.godot/imported/elina.dialogue-61ad0f9b0eb0a821af5bcb5670e8cf9b.tres"]
+
+[params]
+
+defaults=true

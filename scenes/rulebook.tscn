@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/items/rulebook.gd" id="1_rulebook"]
+[ext_resource type="Texture2D" uid="uid://2fc0y5uxyo03" path="res://assets/textures/closedbook.png" id="2_closed"]
+[ext_resource type="Theme" path="res://assets/themes/rulebook_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://scenes/rulebook_table_of_contents.tscn" id="4_contents"]
+[ext_resource type="PackedScene" path="res://scenes/rulebook_rules.tscn" id="5_rules"]
+[ext_resource type="PackedScene" uid="uid://brow6c8q48w48" path="res://scenes/rulebook_map.tscn" id="6_map"]
+[ext_resource type="PackedScene" path="res://scenes/rulebook_instructions.tscn" id="7_instructions"]
+
+[node name="Rulebook" type="Control" unique_id=1530926417]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 58.0
+offset_bottom = 64.0
+theme = ExtResource("3_theme")
+script = ExtResource("1_rulebook")
+drop_sound = &"rulebook_drop"
+
+[node name="Texture" type="TextureRect" parent="." unique_id=1188046203]
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 64.0
+texture = ExtResource("2_closed")
+
+[node name="Pages" type="Control" parent="."]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+
+[node name="TableOfContents" parent="Pages" instance=ExtResource("4_contents")]
+layout_mode = 0
+
+[node name="Rules" parent="Pages" instance=ExtResource("5_rules")]
+visible = false
+layout_mode = 0
+
+[node name="Map" parent="Pages" instance=ExtResource("6_map")]
+visible = false
+layout_mode = 0
+
+[node name="Instructions" parent="Pages" instance=ExtResource("7_instructions")]
+visible = false
+layout_mode = 0

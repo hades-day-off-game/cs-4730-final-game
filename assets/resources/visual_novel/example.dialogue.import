@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bqksilm3ixp4l"
+path="res://.godot/imported/example.dialogue-1fff4f95c413cb22aa90e054358bf537.tres"
+
+[deps]
+
+source_file="res://assets/resources/visual_novel/example.dialogue"
+dest_files=["res://.godot/imported/example.dialogue-1fff4f95c413cb22aa90e054358bf537.tres"]
+
+[params]
+
+defaults=true

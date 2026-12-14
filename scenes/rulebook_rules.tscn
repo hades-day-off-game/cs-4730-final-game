@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://7oqq7yi3mnio"]
+
+[ext_resource type="Texture2D" uid="uid://ch5axkl8louhr" path="res://assets/textures/wip_rulebook_blank.png" id="1_dnmkm"]
+[ext_resource type="Script" uid="uid://di422umuyl2xf" path="res://src/items/rulebook_rules.gd" id="1_script"]
+
+[node name="RulebookRules" type="TextureRect" unique_id=1998702092]
+offset_right = 240.0
+offset_bottom = 160.0
+texture = ExtResource("1_dnmkm")
+script = ExtResource("1_script")
+
+[node name="LeftRuleList" type="VBoxContainer" parent="." unique_id=1846267857]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 148.0
+theme_override_constants/separation = 4
+
+[node name="RightRuleList" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 128.0
+offset_top = 16.0
+offset_right = 228.0
+offset_bottom = 148.0
+theme_override_constants/separation = 4
+
+[node name="Bookmark" type="Control" parent="." unique_id=64709750]
+anchors_preset = 0
+offset_left = 210.0
+offset_right = 224.0
+offset_bottom = 22.0
+metadata/rulebook_link = "TableOfContents"

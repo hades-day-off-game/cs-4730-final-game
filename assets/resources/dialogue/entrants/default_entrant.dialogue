@@ -1,0 +1,40 @@
+~ start
+Persephone: Welcome to the Underworld. Documents, please.
+do give_items()
+=> END
+
+~ ask_unknown
+Entrant: I've given everything.
+=> END
+
+~ ask_no_discrepancy
+Persephone: Everything seems to be in order here.
+=> END
+
+~ ask_petition_expired
+Persephone: This petition has expired.
+Entrant: Has it? I hadn't noticed...
+=> END
+
+~ ask_permit_expired
+Persephone: Your entry permit has expired.
+Entrant: Surely a few days can't matter down here?
+=> END
+
+~ ask_missed_enter_by
+Persephone: You were meant to arrive before the date on your permit.
+Entrant: The ferry line was terribly long...
+=> END
+
+~ ask_missing_coin
+Persephone: Where is your coin for the ferryman?
+if has_given("coin")
+	Entrant: I already gave it to you!
+else
+	Entrant: I... don't have one.
+=> END
+
+~ ask_name_mismatch
+Persephone: The names on these documents don't match.
+Entrant: That must be a clerical error.
+=> END

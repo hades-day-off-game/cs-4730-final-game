@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://5rj645at04fo"
+path="res://.godot/imported/default_entrant.dialogue-9c863e204bf449c9cd1ab588837299d7.tres"
+
+[deps]
+
+source_file="res://assets/resources/dialogue/entrants/default_entrant.dialogue"
+dest_files=["res://.godot/imported/default_entrant.dialogue-9c863e204bf449c9cd1ab588837299d7.tres"]
+
+[params]
+
+defaults=true

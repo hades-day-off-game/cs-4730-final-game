@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cu5d841hvbqpb"]
+
+[ext_resource type="Shader" uid="uid://d0ugkrqifto5o" path="res://assets/desk_clip.gdshader" id="1_ew56g"]
+
+[resource]
+shader = ExtResource("1_ew56g")
+shader_parameter/desk_y = -100000.0
+shader_parameter/invert = false

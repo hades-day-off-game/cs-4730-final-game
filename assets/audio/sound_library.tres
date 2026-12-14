@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="SoundLibrary" format=3 uid="uid://b1j3uyjt3sj1"]
+
+[ext_resource type="Script" uid="uid://bcdwj4sn60e2p" path="res://src/data/sound_library.gd" id="1_library"]
+[ext_resource type="AudioStream" uid="uid://cvm4fs46odrs5" path="res://assets/audio/sfx/lightning_crash.ogg" id="2_lightning"]
+[ext_resource type="AudioStream" uid="uid://cajserm33l5l7" path="res://assets/audio/sfx/page_flip_01.ogg" id="3_flip1"]
+[ext_resource type="AudioStream" uid="uid://ujr5h8okrpli" path="res://assets/audio/sfx/page_flip_02.ogg" id="4_flip2"]
+[ext_resource type="AudioStream" uid="uid://byfyrjemllbj" path="res://assets/audio/sfx/page_flip_03.ogg" id="5_flip3"]
+[ext_resource type="AudioStream" uid="uid://c01y2b58ie2ey" path="res://assets/audio/sfx/page_flip_04.ogg" id="6_flip4"]
+[ext_resource type="AudioStream" uid="uid://db1hdodlig20u" path="res://assets/audio/sfx/book_drop.ogg" id="7_book"]
+[ext_resource type="AudioStream" uid="uid://c0rxj0154plal" path="res://assets/audio/sfx/stamp.ogg" id="8_stamp"]
+[ext_resource type="AudioStream" uid="uid://cacs7cqa5hpgd" path="res://assets/audio/sfx/wax_drop.ogg" id="9_wax"]
+[ext_resource type="AudioStream" uid="uid://bfh2xnxqw4p07" path="res://assets/audio/sfx/coin_01.ogg" id="10_coin1"]
+[ext_resource type="AudioStream" uid="uid://ci8uljt2nfjn4" path="res://assets/audio/sfx/coin_02.ogg" id="11_coin2"]
+[ext_resource type="AudioStream" uid="uid://8rf8ed4tyxht" path="res://assets/audio/sfx/coin_03.ogg" id="12_coin3"]
+[ext_resource type="AudioStream" uid="uid://j08mvu6w73kc" path="res://assets/audio/sfx/coin_04.ogg" id="13_coin4"]
+[ext_resource type="AudioStream" uid="uid://c8p634kyund0v" path="res://assets/audio/sfx/paper_01.ogg" id="14_paper1"]
+[ext_resource type="AudioStream" uid="uid://dsqsb33uxflnn" path="res://assets/audio/sfx/paper_02.ogg" id="15_paper2"]
+[ext_resource type="AudioStream" uid="uid://ri75ys0ojxnw" path="res://assets/audio/sfx/paper_03.ogg" id="16_paper3"]
+[ext_resource type="AudioStream" uid="uid://c0nxlsmimn7wu" path="res://assets/audio/sfx/paper_04.ogg" id="17_paper4"]
+[ext_resource type="AudioStream" uid="uid://ogk4eix18j4m" path="res://assets/audio/sfx/voice_default.wav" id="18_voice_default"]
+[ext_resource type="AudioStream" uid="uid://r2romvxloksd" path="res://assets/audio/sfx/voice_hecate.wav" id="19_voice_hecate"]
+[ext_resource type="AudioStream" uid="uid://cohn0wfjdb3jv" path="res://assets/audio/sfx/voice_narrator.wav" id="20_voice_narrator"]
+[ext_resource type="AudioStream" uid="uid://dgtw8rd5k42sc" path="res://assets/audio/sfx/voice_persephone.wav" id="21_voice_persephone"]
+[ext_resource type="AudioStream" uid="uid://g2g32vkw3kj3" path="res://assets/audio/sfx/rock_rumble.ogg" id="22_rumble"]
+[ext_resource type="AudioStream" uid="uid://bs6ye185jcwgw" path="res://assets/audio/sfx/monster_roar.wav" id="23_roar"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_coin"]
+streams_count = 4
+stream_0/stream = ExtResource("10_coin1")
+stream_1/stream = ExtResource("11_coin2")
+stream_2/stream = ExtResource("12_coin3")
+stream_3/stream = ExtResource("13_coin4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_paper"]
+streams_count = 4
+stream_0/stream = ExtResource("14_paper1")
+stream_1/stream = ExtResource("15_paper2")
+stream_2/stream = ExtResource("16_paper3")
+stream_3/stream = ExtResource("17_paper4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_flip"]
+streams_count = 4
+stream_0/stream = ExtResource("3_flip1")
+stream_1/stream = ExtResource("4_flip2")
+stream_2/stream = ExtResource("5_flip3")
+stream_3/stream = ExtResource("6_flip4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_voice_default"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("18_voice_default")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_voice_hecate"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("19_voice_hecate")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_voice_narrator"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("20_voice_narrator")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_voice_persephone"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("21_voice_persephone")
+
+[resource]
+script = ExtResource("1_library")
+sounds = Dictionary[StringName, AudioStream]({
+&"coin_drop": SubResource("AudioStreamRandomizer_coin"),
+&"coin_present": SubResource("AudioStreamRandomizer_coin"),
+&"document_drop": SubResource("AudioStreamRandomizer_paper"),
+&"document_present": SubResource("AudioStreamRandomizer_paper"),
+&"item_drop": null,
+&"item_present": null,
+&"lightning_crash": ExtResource("2_lightning"),
+&"monster_roar": ExtResource("23_roar"),
+&"page_flip": SubResource("AudioStreamRandomizer_flip"),
+&"rock_rumble": ExtResource("22_rumble"),
+&"rulebook_drop": ExtResource("7_book"),
+&"stamp": ExtResource("8_stamp"),
+&"voice_default": SubResource("AudioStreamRandomizer_voice_default"),
+&"voice_hecate": SubResource("AudioStreamRandomizer_voice_hecate"),
+&"voice_narrator": SubResource("AudioStreamRandomizer_voice_narrator"),
+&"voice_persephone": SubResource("AudioStreamRandomizer_voice_persephone"),
+&"wax_drop": ExtResource("9_wax")
+})

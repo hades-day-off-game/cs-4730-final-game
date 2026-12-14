@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://bmvtl8l077qo7" path="res://assets/textures/persephones_office/wip_hills.png" id="1_hills"]
+[ext_resource type="Texture2D" uid="uid://grxvpn3j63ir" path="res://assets/textures/persephones_office/wip_columns.png" id="2_columns"]
+[ext_resource type="Texture2D" uid="uid://byhl1cmsdp1rw" path="res://assets/textures/persephones_office/wip_decoration.png" id="3_decoration"]
+
+[node name="OfficeBackground" type="Node2D"]
+
+[node name="ParallaxHills" type="Parallax2D" parent="." unique_id=1858060487]
+scroll_scale = Vector2(0.25, 0.25)
+metadata/_edit_lock_ = true
+
+[node name="Hills" type="TextureRect" parent="ParallaxHills" unique_id=517268179]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_hills")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="ParallaxPillars" type="Parallax2D" parent="." unique_id=1509727810]
+scroll_scale = Vector2(0.6, 0.6)
+metadata/_edit_lock_ = true
+
+[node name="Pillars" type="TextureRect" parent="ParallaxPillars" unique_id=1048116253]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_columns")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="ParallaxDecoration" type="Parallax2D" parent="." unique_id=1292617797]
+scroll_scale = Vector2(0.8, 0.8)
+metadata/_edit_lock_ = true
+
+[node name="Decoration" type="TextureRect" parent="ParallaxDecoration" unique_id=949067809]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("3_decoration")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
